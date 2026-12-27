@@ -1,0 +1,105 @@
+From Coq Require Import List ZArith Bool Lia PrimString.
+From Pfv Require Import Lib.Lib Lang.Syntax Lang.Analysis Lang.Semantics.
+From HumaDut Require Import HumaCircuit HumaRTLIL.
+From Huma Require Import HumaDutTrace HumaNative HumaDutGuard.
+From coqutil.Z Require Import BitOps.
+From Huma Require Import HumaDutFrame HumaDutStore HumaDutPack HumaDutSelect HumaDutBus.
+Import ListNotations Frame NativeStore.
+#[local] Existing Instance RV.ids.
+#[local] Existing Instance RV.ops.
+#[local] Existing Instance SZ_sz_ops.
+#[local] Existing Instance hmap_array_ops.
+Local Open Scope Z_scope.
+Local Opaque inputs cells outputs unpack_pages declsVModuleDecl.
+From Huma Require Import HumaDutReadZero HumaDutEdge.
+Import Bus ReadZero Pack Select.
+
+From Huma Require Import HumaDutMatchDecodeBus HumaDutMatchPipe HumaDutMatchExtract
+ HumaDutMatchFtqLogic HumaDutStqWrite.
+
+From Huma Require Import HumaDutMatchPipeEdge HumaDutMatchReplay.
+From Huma Require Import HumaDutStqFastTypeTree HumaDutStqFastTypeGate HumaDutStqFastTypeEval
+ HumaDutStqFastTypePins.
+
+From Huma Require Import HumaDutMoveRaw.
+From Huma Require Import HumaDutPipelineDut.
+Import PipelineDut.
+From Huma Require Import HumaDutMoveFlow.
+From Huma Require Import HumaDutGprPermitPins HumaDutGprPositiveBit HumaDutCsrPathIqOperandImmOp HumaDutCsrPathIqOperandVec HumaDutGprPositiveOp.
+Module CsrPathIqOperandLui.
+Import StqFastTypeTree StqFastTypeGate StqFastTypeEval MoveRaw.
+Lemma read d st i : observed d st -> (i<8)%nat ->
+ let x:=StqFastTypePins.port i in let q:=queue x in
+ code st q=55 -> accepts st q=true ->
+ word st (id (out (lane i)))=0.
+Proof.
+ intros H I x q Code Ok.
+ destruct (StqFastTypePins.each i I) as (Q & T & A & _).
+ fold x q in Q,T,A. destruct (checked i I) as (M & D & _). fold x q in M,D.
+ destruct (GprPermitPins.each _ I) as (Y0&_&_&Y1&_).
+ destruct (CsrPathIqOperandImmOp.links _ I) as [Y2 Y3]. fold x q in Y2,Y3.
+ destruct (CsrPathIqOperandImmOp.checked _ _ I (or_intror (eq_refl 55))) as (Y4&_&Y5).
+ pose proof (GprPositiveOp.opcode _ _ H _ Y0 _ _ Y4 ltac:(lia)) as Y6.
+ rewrite Y2 in Y6. change (PhysicalGuard.read d st (id (CsrPathIqOperandImmOp.direct_at i 55)) (code st q=?55)) in Y6. rewrite Code in Y6.
+ pose proof (CsrPathIqOperandVec.set 9 ltac:(lia) d st H _ _ _ Y1 (Y5 eq_refl) Y6) as Bit.
+ rewrite Y3 in Bit.
+ assert (U:atwidth (root (bits x)) 22).
+ { destruct (bits x);cbn [tree root] in T |- *;
+   [|destruct T as (_ & _ & _ & T)|destruct T as [_ [_ T]]];exact (width_of _ _ _ T). }
+ assert (V:PhysicalGuard.read d st (id (valid x)) (accepts st q)).
+ { destruct (good_tap d st H 1 (t q 43 10) ltac:(lia)
+      ltac:(split;[exact Q|cbn [t offset size];lia])) as [K R].
+   apply (compute _ _ H _ _ _ _ _ _ A). fold q.
+   unfold ev,RV.resize,RV.cast,accepts in *. cbn [evalExpr sfbits]. rewrite R.
+   destruct (bool1 _ K) as [b Z]. rewrite Z. destruct b;reflexivity. }
+ rewrite Ok in V.
+ pose proof (GprPositiveBit.tap d st H _ 22 9 true U ltac:(lia) ltac:(lia) Bit) as G.
+ destruct (good_tap d st H 5 (t q 43 26) ltac:(lia)
+  ltac:(split;[exact Q|cbn [t offset size];lia])) as [B Y].
+ set (r:=pick st 5 (t q 43 26)) in *.
+ assert (R:ev d st (op (mid (lane i)))=value 6 0).
+ { apply (compute _ _ H _ _ _ _ _ _ M).
+   apply Pack.resize_same;[lia|lia|].
+   unfold ev,source_reg,join,RV.cast in *. cbn [evalExpr sfbits]. rewrite G,Y.
+   reflexivity. }
+ assert (L:good d st 6 (op (out (lane i))) 0).
+ { split;[lia|]. apply (compute _ _ H _ _ _ _ _ _ D).
+   apply Pack.resize_same;[lia|lia|].
+   unfold ev,band,dup,op,join,node,RV.cast in *. cbn [evalExpr sfbits].
+   unfold PhysicalGuard.read in V. cbn [evalExpr] in R. rewrite R,V.
+   change (value 6 (Z.land (0 mod 2^6 mod 2^6) (Z.ones 6))=value 6 0).
+   now rewrite Z.land_ones,!Z.mod_mod,Z.mod_small by lia. }
+ exact (MatchFtqBus.same _ _ _ _ _ L).
+Qed.
+Import MatchExtract MatchPipe MatchDecodeBus MoveFlow.
+Definition safe x v f:=x mod 128=55 -> f=0 -> v=0.
+Lemma raw_ok d st i : observed d st -> (i<8)%nat ->
+ safe (fst (fst (queued st i))) (slice st (single (raw i)) 6) (slice st (Loc (queue_key i) 10) 1).
+Proof.
+ intros H I O B.
+ pose proof (read _ _ i H I) as Y.
+ unfold StqFastTypeGate.code,StqFastTypeEval.accepts,pick,t in Y.
+ cbv beta zeta in Y. cbn [offset Bus.key] in Y.
+ rewrite (proj2 (proj2 (MoveRaw.checked i I))) in Y.
+ change (StqWrite.cut (word st (queue_key i)) 11 32 mod 128=55) in O.
+ rewrite <- (StqWrite.cut_zero _ 7 ltac:(lia)) in O.
+ change (cut (bitSlice (word st (queue_key i)) 11 (11+32)) 0 7=55) in O.
+ rewrite (nested _ 11 32 0 7 ltac:(lia) ltac:(lia) ltac:(lia) ltac:(lia)) in O.
+ specialize (Y O (proj2 (Z.eqb_eq _ _) B)).
+ change (cut (word st (raw i)) 0 6=0). unfold raw. rewrite Y. reflexivity.
+Qed.
+Lemma zero:safe 0 0 0. Proof. unfold safe;intros;reflexivity. Qed.
+Lemma decoded_ok start env s j i : DutTrace.legal start env s (S j) -> (i<8)%nat ->
+ safe (fst (fst (decoded (fst (s (S j))) i))) (db (fst (s (S j))) i) (Fault.db (fst (s (S j))) i).
+Proof.
+ intros L I. cbv zeta. pipeline_stage j L k Prev take_decode.
+
+   rewrite (latchD _ _ _ _ _ L I),(Fault.latchD _ _ _ _ _ L I);
+   match goal with |- safe _ ?v ?f => match type of L with DutTrace.legal _ _ _ ?n => change (safe (fst (fst (decoded (MatchReplay.at_cycle s n) i))) v f) end end;
+   rewrite (MatchPipeEdge.decode _ _ _ _ _ L I);unfold MatchReplay.at_cycle.
+ pipeline_cases Prev j Hold zero.
+ - pose proof (DutEdge.previous _ _ _ _ L) as P.
+   destruct (Frame.at_edge _ _ _ _ P) as [d H]. exact (raw_ok _ _ _ H I).
+ - exact (Hold eq_refl).
+Qed.
+End CsrPathIqOperandLui.

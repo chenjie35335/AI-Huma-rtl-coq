@@ -1,0 +1,79 @@
+From Coq Require Import List ZArith Bool Lia PrimString.
+From Pfv Require Import Lib.Lib Lang.Syntax Lang.Analysis Lang.Semantics.
+From HumaDut Require Import HumaCircuit HumaRTLIL.
+From Huma Require Import HumaDutTrace HumaNative HumaNativeSweep HumaDutUnique HumaDutDecl HumaDutGuard.
+From coqutil.Z Require Import BitOps.
+From Huma Require Import HumaDutFrame HumaDutStore HumaDutPack HumaDutSelect HumaDutBus
+  HumaDutInput HumaDutSlots HumaDutSlotsBank0 HumaDutSlotsBank1 HumaDutSlotsBank2
+  HumaDutSlotsBank3 HumaDutSlotsBank4 HumaDutRetire HumaDutWbBase.
+Import ListNotations Frame NativeStore.
+#[local] Existing Instance RV.ids.
+#[local] Existing Instance RV.ops.
+#[local] Existing Instance SZ_sz_ops.
+#[local] Existing Instance hmap_array_ops.
+Local Open Scope Z_scope.
+Local Opaque inputs cells outputs unpack_pages declsVModuleDecl.
+
+From Huma Require Import HumaDutReadZero HumaDutPc HumaDutFetchLine.
+Import Bus Pack Select ReadZero.
+From Huma Require Import HumaDutDest HumaDutFtqPcIndex HumaDutReadBank HumaDutCapture HumaDutCapture0 HumaDutEdge HumaDutEdgeRetire.
+Import FtqPcIndex.
+From Huma Require Import HumaDutStqPack HumaDutLoadCore.
+Import StqPack.
+From Huma Require Import HumaDutMatchFtq.
+From Huma Require Import HumaDutPclenBank.
+Import PclenBank.
+Module NpcDeepJalDirection.
+Fixpoint reify (e:RV.expr) : tree :=
+  match e with
+  | VExprId k => Leaf k 8
+  | VExprBinOp VBinBOr (VExprBinOp VBinShl (VExprCast _ l) _) r =>
+    Cat (reify l) (reify r)
+  | _ => Leaf 0 0 end.
+Definition array := Eval vm_compute in
+  match row_at cells 301 133 with
+  | Some (RV.Eqn _ _ _ _ (VExprBinOp VBinBAnd (VExprCast _ (VExprBinOp VBinShr e _)) _)) =>
+    reify e
+  | _ => Leaf 0 0 end.
+Lemma registers : ok array.
+Proof. vm_compute. reflexivity. Qed.
+Lemma total : size array = 512.
+Proof. reflexivity. Qed.
+Definition port k := VExprBinOp VBinShr (expr array) (VExprBinOp VBinMul (low k 6) (RV.num 8)).
+Definition start q := (63-q)*8.
+Definition item st q := Z.shiftr (pack st array mod 2^512) (start q) mod 2^8.
+Definition key q := PclenBank.key q + 128.
+Local Opaque array.
+Lemma field q : 0<=q<64 -> at_offset array (start q) = Some (key q,8).
+Proof.
+  intro Q. assert (A : q = Z.of_nat (Z.to_nat q)) by lia. rewrite A. remember (Z.to_nat q) as i.
+  do 64 (destruct i;[vm_compute;reflexivity|]);lia.
+Qed.
+Lemma selected st q : 0<=q<64 -> item st q = word st (key q) mod 2^8.
+Proof.
+  intro Q. destruct (leaf_bits st _ _ _ _ registers (field _ Q)) as [A [B R]]. rewrite total in B.
+  unfold item. apply Z.bits_inj. intro j. destruct (Z_lt_ge_dec j 0).
+  - now rewrite !Z.testbit_neg_r by lia.
+  - destruct (Z_lt_ge_dec j 8).
+    + rewrite !Z.mod_pow2_bits_low,Z.shiftr_spec,Z.mod_pow2_bits_low by lia. exact (R j ltac:(lia)).
+    + now rewrite !Z.mod_pow2_bits_high by lia.
+Qed.
+Section Run.
+Variables d st:State.
+Hypothesis H:observed d st.
+Local Notation E := (ev d st).
+Lemma array_shift k q :
+  0 <= q < 64 -> E (low k 6) = value 6 (63-q) ->
+  E (RV.resize 8 (port k)) = value 8 (item st q).
+Proof.
+  intros Q L. pose proof (evaluate _ _ _ H registers) as A. rewrite total in A.
+  unfold ev,RV.resize,RV.cast,port in *. cbn [evalExpr sfbits]. rewrite A,L.
+  change (Sret (HMapBits (szBAnd
+    (Build_SZ (Z.shiftr (pack st array mod 2^512)
+      ((((63-q) mod 2^6)*8) mod 2^32) mod 2^8) 8 false)
+    (Build_SZ (2^8-1) 8 false))) = value 8 (item st q)).
+  rewrite (Z.mod_small (63-q) (2^6) ltac:(lia)),(Z.mod_small ((63-q)*8) (2^32) ltac:(lia)).
+  rewrite Pack.mask by (try lia;apply Z.mod_pos_bound;lia). reflexivity.
+Qed.
+End Run.
+End NpcDeepJalDirection.

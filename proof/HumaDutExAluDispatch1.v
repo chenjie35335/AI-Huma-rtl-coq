@@ -1,0 +1,85 @@
+From Coq Require Import List ZArith Bool Lia PrimString.
+From Pfv Require Import Lib.Lib Lang.Syntax Lang.Analysis Lang.Semantics.
+From HumaDut Require Import HumaCircuit HumaRTLIL.
+From Huma Require Import HumaDutTrace HumaNative HumaNativeSweep HumaDutUnique HumaDutDecl HumaDutGuard.
+From coqutil.Z Require Import BitOps.
+From Huma Require Import HumaDutFrame HumaDutStore HumaDutPack HumaDutSelect HumaDutBus
+  HumaDutInput HumaDutSlots HumaDutSlotsBank0 HumaDutSlotsBank1 HumaDutSlotsBank2
+  HumaDutSlotsBank3 HumaDutSlotsBank4 HumaDutRetire HumaDutWbBase.
+Import ListNotations Frame NativeStore.
+#[local] Existing Instance RV.ids.
+#[local] Existing Instance RV.ops.
+#[local] Existing Instance SZ_sz_ops.
+#[local] Existing Instance hmap_array_ops.
+Local Open Scope Z_scope.
+Local Opaque inputs cells outputs unpack_pages declsVModuleDecl.
+From Huma Require Import HumaDutEdge HumaDutReadZero HumaDutPrfBank HumaDutPrfPort HumaDutDest.
+From Huma Require Import HumaDutPrf HumaDutReadBank HumaDutEdgeRetire HumaDutLoadCore HumaDutPc.
+Import Bus ReadZero LoadLogic.
+From Huma Require Import HumaDutPrfEdge HumaDutPrfUpdate HumaDutPrfHistory HumaDutPrfWriter HumaDutReadRoute.
+Import PrfEdge.
+From Huma Require Import HumaDutArb.
+Import Arb.
+From Huma Require Import HumaDutArbSources HumaDutArbLatch HumaDutArbKill HumaDutArbVectors HumaDutArbBus.
+Import ArbSources.
+From Huma Require Import HumaDutArbIssue HumaDutArbProducer HumaDutUValue.
+From Huma Require Import HumaDutArbExec HumaDutArbInteger.
+From Huma Require Import HumaDutExAlu HumaDutExMulProducer HumaDutExMulRetire
+ HumaDutStatusBits HumaDutArbHistory HumaDutGprData HumaDutFetchLine HumaDutCsrEvent.
+From Huma Require Import HumaDutExAluEnable HumaDutExAluIssue HumaDutExAluGpr HumaDutExMulPermit
+ HumaDutExMulDispatch HumaDutExMulIssue HumaDutExMulMask HumaDutExAluPath1 HumaDutExAluExecute1.
+Module ExAluDispatch1.
+Import StatusBits ExAluGpr ExMulProducer ExMulRetire ExMulMask.
+Definition port := ExAluEnable.Port (L 16463 418 14) (L 52811 507 278) (L 52812 419 718) (L 52813 509 757) (L 52815 343 6) (L 52816 511 520) (L 329588 513 589) (L 236760 849 788) (L 52799 100 108) (L 52800 105 898) (L 52801 295 40) (L 52803 110 378) (L 52804 296 96).
+Definition path := ExMulDispatch.Path (L 52817 651 528) (L 52818 743 662) (L 329585 744 742) (L 236735 849 763) (L 236755 849 783) (L 236757 849 785) (L 236743 849 771) (L 236747 849 775).
+Definition more := ExAluIssue.Extra (L 236749 849 777) (L 236744 849 772) (L 236756 849 784) (L 236754 849 782) (L 236734 849 762).
+Definition fresh := (Cat (Cat (Cat (pin 129240 442 384 32) (pin 129296 436 338 1)) (Cat (pin 129335 436 339 1) (pin 129349 433 23 32))) (Cat (Cat (Cat (sub 16463 418 14 165 158 7) (pin 333931 650 790 32)) (Cat (pin 331948 650 808 32) (Lit 3 0))) (Cat (Cat (sub 16463 418 14 165 131 6) (sub 16463 418 14 165 125 3)) (Cat (sub 16463 418 14 165 38 82) (sub 16463 418 14 165 0 26))))).
+Definition old := (Cat (Cat (Cat (Cat (pin 236750 849 778 32) (pin 236742 849 770 1)) (Cat (pin 236740 849 768 1) (pin 236741 849 769 32))) (Cat (Cat (Cat (pin 236735 849 763 7) (pin 236755 849 783 32)) (Cat (pin 236757 849 785 32) (pin 236736 849 764 1))) (Cat (Cat (pin 236737 849 765 1) (pin 236738 849 766 1)) (Cat (pin 236739 849 767 6) (pin 236746 849 774 1))))) (Cat (Cat (Cat (Cat (pin 236734 849 762 1) (pin 236753 849 781 1)) (Cat (pin 236754 849 782 1) (pin 236756 849 784 1))) (Cat (Cat (pin 236747 849 775 1) (pin 236743 849 771 3)) (Cat (pin 236744 849 772 7) (pin 236745 849 773 32)))) (Cat (Cat (Cat (pin 236732 849 760 5) (pin 236733 849 761 32)) (Cat (pin 236752 849 780 7) (pin 236759 849 787 6))) (Cat (Cat (pin 236758 849 786 1) (pin 236748 849 776 6)) (Cat (pin 236751 849 779 1) (pin 236749 849 777 5)))))).
+Lemma connection : ExAluEnable.wired port.
+Proof. vm_compute;repeat constructor;discriminate. Qed.
+Lemma captured : ExMulDispatch.checked path.
+Proof. vm_compute;repeat constructor;discriminate. Qed.
+Lemma extra_fields : ExAluIssue.valid path more.
+Proof. vm_compute;repeat constructor;discriminate. Qed.
+Lemma chosen : ExMulIssue.chosen (L 52817 651 528) (L 52813 509 757) fresh old.
+Proof. vm_compute;repeat constructor;discriminate. Qed.
+Theorem trace1 start env snapshots j k c n :
+  DutTrace.legal start env snapshots (S k) -> DutTrace.signal (env j) reset_n_id 1 1 ->
+  let prev:=fst (snapshots j) in let st:=fst (snapshots (S j)) in let wb:=fst (snapshots (S (S j))) in
+  let commit:=fst (snapshots (S k)) in let i:=Slots.slot (env (S k)) in
+  let u:=word prev 16463 in let tag:=field u 158 7 in
+  flag prev 52811=true -> field u 0 5=1 -> field u 114 3=ExAlu.code c ->
+  field u 107 7=ExAlu.funct7 c -> field u 117 1=0 -> field u 118 1=0 ->
+  field u 119 1=0 -> field u 126 1=1 ->
+  flag st 56811=false -> flag st 53563=false -> flag st PhysicalGuard.running=true -> flag wb PhysicalGuard.running=true ->
+  unique st tag lane1 -> retained env snapshots (S (S j)) k tag ->
+  ExAlu.encoding (FetchLine.instruction (fst (snapshots k)) i) c ->
+  operands commit (word prev 333931) (word prev 331948) -> (69<=n<=70)%nat -> PhysicalEvent.passes commit n.
+Proof.
+  intros L R prev st wb commit i u tag I Ty F3 F7 Iw Imm Pc Den N Flush A B U T E O Z.
+  pose proof (proj1 T) as Bound.
+  pose proof (earlier _ _ _ _ (S j) L ltac:(lia)) as L1.
+  pose proof (PrfEdge.running _ _ _ _ L1 R) as Edge.
+  destruct (Frame.at_edge _ _ _ _ L1) as [a J].
+  destruct (Frame.at_edge _ _ _ _ (DutEdge.previous _ _ _ _ L1)) as [d H].
+  destruct (ExAluEnable.pushed _ _ _ Edge connection (conj I Ty)) as [Fire Valid].
+  destruct (ExMulPermit.no_flush _ _ J Flush) as [X0 X1].
+  pose proof (ExAluEnable.enabled _ _ _ J connection Valid X0 X1) as En.
+  pose proof (ExMulIssue.select _ _ _ _ _ _ H chosen Fire) as S0.
+  set (h:=data prev (match fresh with Cat q _ => q | q => q end)).
+  change (word prev 52817 = ExMulIssue.packet257 h (word prev 333931) (word prev 331948) u) in S0.
+  pose proof (ExMulIssue.projection h (word prev 333931) (word prev 331948) u
+    (proj1 (PhysicalPc.get _ _ H 333931 32 650 790 ltac:(vm_compute;auto))) (proj1 (PhysicalPc.get _ _ H 331948 32 650 808 ltac:(vm_compute;auto)))) as S1.
+  rewrite <- S0 in S1.
+  destruct (ExMulDispatch.dispatch _ _ _ _ _ _ Edge captured S1) as (Tag & X & Y & C & W).
+  destruct (ExAluIssue.sampled _ _ _ _ _ _ _ _ Edge captured extra_fields S0) as (P & F & G & D & V).
+  cbn [path more ExMulDispatch.dest ExMulDispatch.src1 ExMulDispatch.src2 ExMulDispatch.func
+    ExMulDispatch.isword ExAluIssue.opkind ExAluIssue.funct ExAluIssue.imm ExAluIssue.pcsel
+    ExAluIssue.enable id] in Tag,X,Y,C,W,P,F,G,D,V.
+  fold st in Tag,X,Y,C,W,P,F,G,D,V. fold tag in Tag.
+  rewrite F3 in C. rewrite F7 in F. rewrite Ty in P. rewrite Iw in W. rewrite Imm in G.
+  rewrite Pc in D. rewrite Den in V. rewrite <- Tag in U,T. rewrite <- X,<- Y in O.
+  exact (ExAluExecute1.trace1 _ _ _ _ _ c n L En N V Flush A B C F P W G
+    ltac:(unfold flag;fold st;rewrite D;reflexivity) U T E O Z).
+Qed.
+End ExAluDispatch1.

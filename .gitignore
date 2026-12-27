@@ -20,3 +20,12 @@ ds3_out/
 # Local environment (keep local, never commit)
 local.env
 *.local.env
+
+# Coq/Rocq build products
+*.vo
+*.vos
+*.vok
+*.glob
+.*.aux
+.lia.cache
+.nia.cache

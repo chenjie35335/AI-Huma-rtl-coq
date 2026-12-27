@@ -1,0 +1,3506 @@
+{
+  "stats": {
+    "cells": {
+      "$mux": 104211,
+      "$logic_or": 10999,
+      "$eq": 38397,
+      "$logic_and": 52765,
+      "$and": 33393,
+      "$or": 37386,
+      "$not": 2660,
+      "$logic_not": 8698,
+      "$shr": 317,
+      "$add": 6914,
+      "$reduce_or": 3095,
+      "$reduce_bool": 1091,
+      "$sub": 2290,
+      "$bmux": 3177,
+      "$gt": 1655,
+      "$ge": 1376,
+      "$lt": 2725,
+      "$xor": 2947,
+      "$shl": 592,
+      "$sshr": 2,
+      "$mul": 746,
+      "$reduce_and": 231,
+      "$ne": 1307,
+      "$div": 2,
+      "$mod": 23,
+      "$demux": 1409,
+      "$bwmux": 1124,
+      "$le": 419,
+      "$check": 146,
+      "$neg": 515,
+      "$shiftx": 763,
+      "$shift": 378,
+      "$memwr_v2": 5,
+      "$memrd_v2": 5,
+      "$dff": 39416,
+      "$pmux": 1128
+    },
+    "dependency_levels": 581,
+    "clocked": 39421,
+    "input_count": 33573,
+    "output_count": 567,
+    "equations": 362161,
+    "unknowns": 33553,
+    "checks": 146
+  },
+  "inputs": {
+    "clk": [
+      1,
+      1
+    ],
+    "rst_n": [
+      2,
+      1
+    ],
+    "interrupt_inject_external_irq_pending": [
+      3,
+      1
+    ],
+    "interrupt_inject_external_irq_pending_valid": [
+      4,
+      1
+    ],
+    "interrupt_inject_supervisor_external_irq_pending": [
+      5,
+      1
+    ],
+    "interrupt_inject_supervisor_external_irq_pending_valid": [
+      6,
+      1
+    ],
+    "interrupt_inject_timer_irq_pending": [
+      7,
+      1
+    ],
+    "interrupt_inject_timer_irq_pending_valid": [
+      8,
+      1
+    ],
+    "env_modeled": [
+      9,
+      1
+    ],
+    "env_rdata": [
+      10,
+      32
+    ],
+    "d_arready": [
+      11,
+      1
+    ],
+    "d_rvalid": [
+      12,
+      1
+    ],
+    "d_rid": [
+      13,
+      6
+    ],
+    "d_rdata": [
+      14,
+      256
+    ],
+    "d_awready": [
+      15,
+      1
+    ],
+    "d_wready": [
+      16,
+      1
+    ],
+    "d_bvalid": [
+      17,
+      1
+    ],
+    "d_bid": [
+      18,
+      6
+    ],
+    "d_bresp": [
+      19,
+      2
+    ],
+    "huma_sel": [
+      20,
+      3
+    ]
+  },
+  "outputs": {
+    "assert_0_enable": [
+      362346,
+      1
+    ],
+    "assert_0_value": [
+      362347,
+      1
+    ],
+    "assert_1_enable": [
+      362348,
+      1
+    ],
+    "assert_1_value": [
+      362349,
+      1
+    ],
+    "assert_2_enable": [
+      362350,
+      1
+    ],
+    "assert_2_value": [
+      362351,
+      1
+    ],
+    "assert_3_enable": [
+      362352,
+      1
+    ],
+    "assert_3_value": [
+      362353,
+      1
+    ],
+    "assert_4_enable": [
+      362354,
+      1
+    ],
+    "assert_4_value": [
+      362355,
+      1
+    ],
+    "assert_5_enable": [
+      362356,
+      1
+    ],
+    "assert_5_value": [
+      362357,
+      1
+    ],
+    "assert_6_enable": [
+      362358,
+      1
+    ],
+    "assert_6_value": [
+      362359,
+      1
+    ],
+    "assert_7_enable": [
+      362360,
+      1
+    ],
+    "assert_7_value": [
+      362361,
+      1
+    ],
+    "assert_8_enable": [
+      362362,
+      1
+    ],
+    "assert_8_value": [
+      362363,
+      1
+    ],
+    "assert_9_enable": [
+      362364,
+      1
+    ],
+    "assert_9_value": [
+      362365,
+      1
+    ],
+    "assert_10_enable": [
+      362366,
+      1
+    ],
+    "assert_10_value": [
+      362367,
+      1
+    ],
+    "assert_11_enable": [
+      362368,
+      1
+    ],
+    "assert_11_value": [
+      362369,
+      1
+    ],
+    "assert_12_enable": [
+      362370,
+      1
+    ],
+    "assert_12_value": [
+      362371,
+      1
+    ],
+    "assert_13_enable": [
+      362372,
+      1
+    ],
+    "assert_13_value": [
+      362373,
+      1
+    ],
+    "assert_14_enable": [
+      362374,
+      1
+    ],
+    "assert_14_value": [
+      362375,
+      1
+    ],
+    "assert_15_enable": [
+      362376,
+      1
+    ],
+    "assert_15_value": [
+      362377,
+      1
+    ],
+    "assert_16_enable": [
+      362378,
+      1
+    ],
+    "assert_16_value": [
+      362379,
+      1
+    ],
+    "assert_17_enable": [
+      362380,
+      1
+    ],
+    "assert_17_value": [
+      362381,
+      1
+    ],
+    "assert_18_enable": [
+      362382,
+      1
+    ],
+    "assert_18_value": [
+      362383,
+      1
+    ],
+    "assert_19_enable": [
+      362384,
+      1
+    ],
+    "assert_19_value": [
+      362385,
+      1
+    ],
+    "assert_20_enable": [
+      362386,
+      1
+    ],
+    "assert_20_value": [
+      362387,
+      1
+    ],
+    "assert_21_enable": [
+      362388,
+      1
+    ],
+    "assert_21_value": [
+      362389,
+      1
+    ],
+    "assert_22_enable": [
+      362390,
+      1
+    ],
+    "assert_22_value": [
+      362391,
+      1
+    ],
+    "assert_23_enable": [
+      362392,
+      1
+    ],
+    "assert_23_value": [
+      362393,
+      1
+    ],
+    "assert_24_enable": [
+      362394,
+      1
+    ],
+    "assert_24_value": [
+      362395,
+      1
+    ],
+    "assert_25_enable": [
+      362396,
+      1
+    ],
+    "assert_25_value": [
+      362397,
+      1
+    ],
+    "assert_26_enable": [
+      362398,
+      1
+    ],
+    "assert_26_value": [
+      362399,
+      1
+    ],
+    "assert_27_enable": [
+      362400,
+      1
+    ],
+    "assert_27_value": [
+      362401,
+      1
+    ],
+    "assert_28_enable": [
+      362402,
+      1
+    ],
+    "assert_28_value": [
+      362403,
+      1
+    ],
+    "assert_29_enable": [
+      362404,
+      1
+    ],
+    "assert_29_value": [
+      362405,
+      1
+    ],
+    "assert_30_enable": [
+      362406,
+      1
+    ],
+    "assert_30_value": [
+      362407,
+      1
+    ],
+    "assert_31_enable": [
+      362408,
+      1
+    ],
+    "assert_31_value": [
+      362409,
+      1
+    ],
+    "assert_32_enable": [
+      362410,
+      1
+    ],
+    "assert_32_value": [
+      362411,
+      1
+    ],
+    "assert_33_enable": [
+      362412,
+      1
+    ],
+    "assert_33_value": [
+      362413,
+      1
+    ],
+    "assert_34_enable": [
+      362414,
+      1
+    ],
+    "assert_34_value": [
+      362415,
+      1
+    ],
+    "assert_35_enable": [
+      362416,
+      1
+    ],
+    "assert_35_value": [
+      362417,
+      1
+    ],
+    "assert_36_enable": [
+      362418,
+      1
+    ],
+    "assert_36_value": [
+      362419,
+      1
+    ],
+    "assert_37_enable": [
+      362420,
+      1
+    ],
+    "assert_37_value": [
+      362421,
+      1
+    ],
+    "assert_38_enable": [
+      362422,
+      1
+    ],
+    "assert_38_value": [
+      362423,
+      1
+    ],
+    "assert_39_enable": [
+      362424,
+      1
+    ],
+    "assert_39_value": [
+      362425,
+      1
+    ],
+    "assert_40_enable": [
+      362426,
+      1
+    ],
+    "assert_40_value": [
+      362427,
+      1
+    ],
+    "assert_41_enable": [
+      362428,
+      1
+    ],
+    "assert_41_value": [
+      362429,
+      1
+    ],
+    "assert_42_enable": [
+      362430,
+      1
+    ],
+    "assert_42_value": [
+      362431,
+      1
+    ],
+    "assert_43_enable": [
+      362432,
+      1
+    ],
+    "assert_43_value": [
+      362433,
+      1
+    ],
+    "assert_44_enable": [
+      362434,
+      1
+    ],
+    "assert_44_value": [
+      362435,
+      1
+    ],
+    "assert_45_enable": [
+      362436,
+      1
+    ],
+    "assert_45_value": [
+      362437,
+      1
+    ],
+    "assert_46_enable": [
+      362438,
+      1
+    ],
+    "assert_46_value": [
+      362439,
+      1
+    ],
+    "assert_47_enable": [
+      362440,
+      1
+    ],
+    "assert_47_value": [
+      362441,
+      1
+    ],
+    "assert_48_enable": [
+      362442,
+      1
+    ],
+    "assert_48_value": [
+      362443,
+      1
+    ],
+    "assert_49_enable": [
+      362444,
+      1
+    ],
+    "assert_49_value": [
+      362445,
+      1
+    ],
+    "assert_50_enable": [
+      362446,
+      1
+    ],
+    "assert_50_value": [
+      362447,
+      1
+    ],
+    "assert_51_enable": [
+      362448,
+      1
+    ],
+    "assert_51_value": [
+      362449,
+      1
+    ],
+    "assert_52_enable": [
+      362450,
+      1
+    ],
+    "assert_52_value": [
+      362451,
+      1
+    ],
+    "assert_53_enable": [
+      362452,
+      1
+    ],
+    "assert_53_value": [
+      362453,
+      1
+    ],
+    "assert_54_enable": [
+      362454,
+      1
+    ],
+    "assert_54_value": [
+      362455,
+      1
+    ],
+    "assert_55_enable": [
+      362456,
+      1
+    ],
+    "assert_55_value": [
+      362457,
+      1
+    ],
+    "assert_56_enable": [
+      362458,
+      1
+    ],
+    "assert_56_value": [
+      362459,
+      1
+    ],
+    "assert_57_enable": [
+      362460,
+      1
+    ],
+    "assert_57_value": [
+      362461,
+      1
+    ],
+    "assert_58_enable": [
+      362462,
+      1
+    ],
+    "assert_58_value": [
+      362463,
+      1
+    ],
+    "assert_59_enable": [
+      362464,
+      1
+    ],
+    "assert_59_value": [
+      362465,
+      1
+    ],
+    "assert_60_enable": [
+      362466,
+      1
+    ],
+    "assert_60_value": [
+      362467,
+      1
+    ],
+    "assert_61_enable": [
+      362468,
+      1
+    ],
+    "assert_61_value": [
+      362469,
+      1
+    ],
+    "assert_62_enable": [
+      362470,
+      1
+    ],
+    "assert_62_value": [
+      362471,
+      1
+    ],
+    "assert_63_enable": [
+      362472,
+      1
+    ],
+    "assert_63_value": [
+      362473,
+      1
+    ],
+    "assert_64_enable": [
+      362474,
+      1
+    ],
+    "assert_64_value": [
+      362475,
+      1
+    ],
+    "assert_65_enable": [
+      362476,
+      1
+    ],
+    "assert_65_value": [
+      362477,
+      1
+    ],
+    "assert_66_enable": [
+      362478,
+      1
+    ],
+    "assert_66_value": [
+      362479,
+      1
+    ],
+    "assert_67_enable": [
+      362480,
+      1
+    ],
+    "assert_67_value": [
+      362481,
+      1
+    ],
+    "assert_68_enable": [
+      362482,
+      1
+    ],
+    "assert_68_value": [
+      362483,
+      1
+    ],
+    "assert_69_enable": [
+      362484,
+      1
+    ],
+    "assert_69_value": [
+      362485,
+      1
+    ],
+    "assert_70_enable": [
+      362486,
+      1
+    ],
+    "assert_70_value": [
+      362487,
+      1
+    ],
+    "assert_71_enable": [
+      364026,
+      1
+    ],
+    "assert_71_value": [
+      364027,
+      1
+    ],
+    "assert_72_enable": [
+      364028,
+      1
+    ],
+    "assert_72_value": [
+      364029,
+      1
+    ],
+    "assert_73_enable": [
+      364030,
+      1
+    ],
+    "assert_73_value": [
+      364031,
+      1
+    ],
+    "assert_74_enable": [
+      364032,
+      1
+    ],
+    "assert_74_value": [
+      364033,
+      1
+    ],
+    "assert_75_enable": [
+      364034,
+      1
+    ],
+    "assert_75_value": [
+      364035,
+      1
+    ],
+    "assert_76_enable": [
+      364036,
+      1
+    ],
+    "assert_76_value": [
+      364037,
+      1
+    ],
+    "assert_77_enable": [
+      364038,
+      1
+    ],
+    "assert_77_value": [
+      364039,
+      1
+    ],
+    "assert_78_enable": [
+      364040,
+      1
+    ],
+    "assert_78_value": [
+      364041,
+      1
+    ],
+    "assert_79_enable": [
+      364042,
+      1
+    ],
+    "assert_79_value": [
+      364043,
+      1
+    ],
+    "assert_80_enable": [
+      364176,
+      1
+    ],
+    "assert_80_value": [
+      364177,
+      1
+    ],
+    "assert_81_enable": [
+      364178,
+      1
+    ],
+    "assert_81_value": [
+      364179,
+      1
+    ],
+    "assert_82_enable": [
+      364180,
+      1
+    ],
+    "assert_82_value": [
+      364181,
+      1
+    ],
+    "assert_83_enable": [
+      364182,
+      1
+    ],
+    "assert_83_value": [
+      364183,
+      1
+    ],
+    "assert_84_enable": [
+      364186,
+      1
+    ],
+    "assert_84_value": [
+      364187,
+      1
+    ],
+    "assert_85_enable": [
+      364188,
+      1
+    ],
+    "assert_85_value": [
+      364189,
+      1
+    ],
+    "assert_86_enable": [
+      364190,
+      1
+    ],
+    "assert_86_value": [
+      364191,
+      1
+    ],
+    "assert_87_enable": [
+      364192,
+      1
+    ],
+    "assert_87_value": [
+      364193,
+      1
+    ],
+    "assert_88_enable": [
+      364196,
+      1
+    ],
+    "assert_88_value": [
+      364197,
+      1
+    ],
+    "assert_89_enable": [
+      364198,
+      1
+    ],
+    "assert_89_value": [
+      364199,
+      1
+    ],
+    "assert_90_enable": [
+      364200,
+      1
+    ],
+    "assert_90_value": [
+      364201,
+      1
+    ],
+    "assert_91_enable": [
+      364202,
+      1
+    ],
+    "assert_91_value": [
+      364203,
+      1
+    ],
+    "assert_92_enable": [
+      364206,
+      1
+    ],
+    "assert_92_value": [
+      364207,
+      1
+    ],
+    "assert_93_enable": [
+      364208,
+      1
+    ],
+    "assert_93_value": [
+      364209,
+      1
+    ],
+    "assert_94_enable": [
+      364210,
+      1
+    ],
+    "assert_94_value": [
+      364211,
+      1
+    ],
+    "assert_95_enable": [
+      364212,
+      1
+    ],
+    "assert_95_value": [
+      364213,
+      1
+    ],
+    "assert_96_enable": [
+      364216,
+      1
+    ],
+    "assert_96_value": [
+      364217,
+      1
+    ],
+    "assert_97_enable": [
+      364218,
+      1
+    ],
+    "assert_97_value": [
+      364219,
+      1
+    ],
+    "assert_98_enable": [
+      364220,
+      1
+    ],
+    "assert_98_value": [
+      364221,
+      1
+    ],
+    "assert_99_enable": [
+      364222,
+      1
+    ],
+    "assert_99_value": [
+      364223,
+      1
+    ],
+    "assert_100_enable": [
+      364226,
+      1
+    ],
+    "assert_100_value": [
+      364227,
+      1
+    ],
+    "assert_101_enable": [
+      364228,
+      1
+    ],
+    "assert_101_value": [
+      364229,
+      1
+    ],
+    "assert_102_enable": [
+      364230,
+      1
+    ],
+    "assert_102_value": [
+      364231,
+      1
+    ],
+    "assert_103_enable": [
+      364232,
+      1
+    ],
+    "assert_103_value": [
+      364233,
+      1
+    ],
+    "assert_104_enable": [
+      364236,
+      1
+    ],
+    "assert_104_value": [
+      364237,
+      1
+    ],
+    "assert_105_enable": [
+      364238,
+      1
+    ],
+    "assert_105_value": [
+      364239,
+      1
+    ],
+    "assert_106_enable": [
+      364240,
+      1
+    ],
+    "assert_106_value": [
+      364241,
+      1
+    ],
+    "assert_107_enable": [
+      364242,
+      1
+    ],
+    "assert_107_value": [
+      364243,
+      1
+    ],
+    "assert_108_enable": [
+      364246,
+      1
+    ],
+    "assert_108_value": [
+      364247,
+      1
+    ],
+    "assert_109_enable": [
+      364248,
+      1
+    ],
+    "assert_109_value": [
+      364249,
+      1
+    ],
+    "assert_110_enable": [
+      364250,
+      1
+    ],
+    "assert_110_value": [
+      364251,
+      1
+    ],
+    "assert_111_enable": [
+      364252,
+      1
+    ],
+    "assert_111_value": [
+      364253,
+      1
+    ],
+    "assert_112_enable": [
+      364896,
+      1
+    ],
+    "assert_112_value": [
+      364897,
+      1
+    ],
+    "assert_113_enable": [
+      364898,
+      1
+    ],
+    "assert_113_value": [
+      364899,
+      1
+    ],
+    "assert_114_enable": [
+      364900,
+      1
+    ],
+    "assert_114_value": [
+      364901,
+      1
+    ],
+    "assert_115_enable": [
+      364902,
+      1
+    ],
+    "assert_115_value": [
+      364903,
+      1
+    ],
+    "assert_116_enable": [
+      364904,
+      1
+    ],
+    "assert_116_value": [
+      364905,
+      1
+    ],
+    "assert_117_enable": [
+      364906,
+      1
+    ],
+    "assert_117_value": [
+      364907,
+      1
+    ],
+    "assert_118_enable": [
+      364912,
+      1
+    ],
+    "assert_118_value": [
+      364913,
+      1
+    ],
+    "assert_119_enable": [
+      364914,
+      1
+    ],
+    "assert_119_value": [
+      364915,
+      1
+    ],
+    "assert_120_enable": [
+      364916,
+      1
+    ],
+    "assert_120_value": [
+      364917,
+      1
+    ],
+    "assert_121_enable": [
+      364918,
+      1
+    ],
+    "assert_121_value": [
+      364919,
+      1
+    ],
+    "assert_122_enable": [
+      364924,
+      1
+    ],
+    "assert_122_value": [
+      364925,
+      1
+    ],
+    "assert_123_enable": [
+      364926,
+      1
+    ],
+    "assert_123_value": [
+      364927,
+      1
+    ],
+    "assert_124_enable": [
+      364928,
+      1
+    ],
+    "assert_124_value": [
+      364929,
+      1
+    ],
+    "assert_125_enable": [
+      364930,
+      1
+    ],
+    "assert_125_value": [
+      364931,
+      1
+    ],
+    "assert_126_enable": [
+      364936,
+      1
+    ],
+    "assert_126_value": [
+      364937,
+      1
+    ],
+    "assert_127_enable": [
+      364938,
+      1
+    ],
+    "assert_127_value": [
+      364939,
+      1
+    ],
+    "assert_128_enable": [
+      364940,
+      1
+    ],
+    "assert_128_value": [
+      364941,
+      1
+    ],
+    "assert_129_enable": [
+      364942,
+      1
+    ],
+    "assert_129_value": [
+      364943,
+      1
+    ],
+    "assert_130_enable": [
+      364948,
+      1
+    ],
+    "assert_130_value": [
+      364949,
+      1
+    ],
+    "assert_131_enable": [
+      364950,
+      1
+    ],
+    "assert_131_value": [
+      364951,
+      1
+    ],
+    "assert_132_enable": [
+      364952,
+      1
+    ],
+    "assert_132_value": [
+      364953,
+      1
+    ],
+    "assert_133_enable": [
+      364954,
+      1
+    ],
+    "assert_133_value": [
+      364955,
+      1
+    ],
+    "assert_134_enable": [
+      364962,
+      1
+    ],
+    "assert_134_value": [
+      364963,
+      1
+    ],
+    "assert_135_enable": [
+      364964,
+      1
+    ],
+    "assert_135_value": [
+      364965,
+      1
+    ],
+    "assert_136_enable": [
+      364966,
+      1
+    ],
+    "assert_136_value": [
+      364967,
+      1
+    ],
+    "assert_137_enable": [
+      364968,
+      1
+    ],
+    "assert_137_value": [
+      364969,
+      1
+    ],
+    "assert_138_enable": [
+      364974,
+      1
+    ],
+    "assert_138_value": [
+      364975,
+      1
+    ],
+    "assert_139_enable": [
+      364976,
+      1
+    ],
+    "assert_139_value": [
+      364977,
+      1
+    ],
+    "assert_140_enable": [
+      364978,
+      1
+    ],
+    "assert_140_value": [
+      364979,
+      1
+    ],
+    "assert_141_enable": [
+      364980,
+      1
+    ],
+    "assert_141_value": [
+      364981,
+      1
+    ],
+    "assert_142_enable": [
+      364986,
+      1
+    ],
+    "assert_142_value": [
+      364987,
+      1
+    ],
+    "assert_143_enable": [
+      364988,
+      1
+    ],
+    "assert_143_value": [
+      364989,
+      1
+    ],
+    "assert_144_enable": [
+      364990,
+      1
+    ],
+    "assert_144_value": [
+      364991,
+      1
+    ],
+    "assert_145_enable": [
+      364992,
+      1
+    ],
+    "assert_145_value": [
+      364993,
+      1
+    ],
+    "ftq_commit_info_resp_pc": [
+      396027,
+      256
+    ],
+    "out_commit_entry_uop_diag_val": [
+      396028,
+      256
+    ],
+    "out_mispred": [
+      396029,
+      1
+    ],
+    "out_redirect_pc": [
+      396030,
+      32
+    ],
+    "rob_bcast_exception": [
+      396031,
+      1
+    ],
+    "rob_bcast_fence": [
+      396032,
+      1
+    ],
+    "rob_bcast_fence_i": [
+      396033,
+      1
+    ],
+    "rob_bcast_flush": [
+      396034,
+      1
+    ],
+    "rob_bcast_mret": [
+      396035,
+      1
+    ],
+    "rob_bcast_pc": [
+      396036,
+      32
+    ],
+    "rob_bcast_sret": [
+      396037,
+      1
+    ],
+    "rob_commit_commit_entry_uop_br_taken": [
+      396038,
+      8
+    ],
+    "rob_commit_commit_entry_uop_dest_areg": [
+      396039,
+      48
+    ],
+    "rob_commit_commit_entry_uop_dest_en": [
+      396040,
+      8
+    ],
+    "rob_commit_commit_entry_uop_page_fault_inst": [
+      396041,
+      8
+    ],
+    "rob_commit_commit_entry_uop_page_fault_load": [
+      396042,
+      8
+    ],
+    "rob_commit_commit_entry_uop_page_fault_store": [
+      396043,
+      8
+    ],
+    "rob_commit_commit_entry_uop_rob_flag": [
+      396044,
+      8
+    ],
+    "rob_commit_commit_entry_uop_rob_idx": [
+      396045,
+      56
+    ],
+    "rob_commit_commit_entry_uop_stq_flag": [
+      396046,
+      8
+    ],
+    "rob_commit_commit_entry_uop_stq_idx": [
+      396047,
+      48
+    ],
+    "rob_commit_commit_entry_uop_type": [
+      396048,
+      40
+    ],
+    "rob_commit_commit_entry_valid": [
+      396049,
+      8
+    ],
+    "phase0": [
+      396050,
+      1
+    ],
+    "env_rd_en": [
+      396051,
+      1
+    ],
+    "env_rd_addr": [
+      396052,
+      32
+    ],
+    "env_rd_func3": [
+      396053,
+      3
+    ],
+    "d_rready": [
+      396054,
+      1
+    ],
+    "d_bready": [
+      396055,
+      1
+    ],
+    "d_arvalid": [
+      396056,
+      1
+    ],
+    "d_arid": [
+      396057,
+      6
+    ],
+    "d_araddr": [
+      396058,
+      32
+    ],
+    "d_arlen": [
+      396059,
+      8
+    ],
+    "d_awvalid": [
+      396060,
+      1
+    ],
+    "d_awid": [
+      396061,
+      6
+    ],
+    "d_awaddr": [
+      396062,
+      32
+    ],
+    "d_awlen": [
+      396063,
+      8
+    ],
+    "d_wvalid": [
+      396064,
+      1
+    ],
+    "d_wdata": [
+      396065,
+      256
+    ],
+    "d_wstrb": [
+      396066,
+      32
+    ],
+    "d_wlast": [
+      396067,
+      1
+    ],
+    "huma_sel": [
+      396068,
+      3
+    ],
+    "huma_dflag": [
+      396069,
+      7
+    ],
+    "huma_didx": [
+      396070,
+      49
+    ],
+    "huma_done": [
+      396071,
+      7
+    ],
+    "huma_dread": [
+      396072,
+      910
+    ],
+    "huma_drob": [
+      396073,
+      16640
+    ],
+    "huma_drob_flag": [
+      396074,
+      128
+    ],
+    "huma_dslot": [
+      396075,
+      8320
+    ],
+    "huma_dwalk_response": [
+      396076,
+      130
+    ],
+    "huma_event_addr": [
+      396077,
+      32
+    ],
+    "huma_event_data": [
+      396078,
+      32
+    ],
+    "huma_grant_addr": [
+      396079,
+      32
+    ],
+    "huma_iwalk_response": [
+      396080,
+      130
+    ],
+    "huma_pte_addr": [
+      396081,
+      1536
+    ],
+    "huma_pte_data": [
+      396082,
+      1536
+    ],
+    "huma_pte_valid": [
+      396083,
+      48
+    ],
+    "huma_q_exception": [
+      396084,
+      1
+    ],
+    "huma_q_interrupt": [
+      396085,
+      1
+    ],
+    "huma_q_irq_lines": [
+      396086,
+      12
+    ],
+    "huma_q_mcause": [
+      396087,
+      32
+    ],
+    "huma_q_medeleg": [
+      396088,
+      32
+    ],
+    "huma_q_mepc": [
+      396089,
+      32
+    ],
+    "huma_q_mhartid": [
+      396090,
+      32
+    ],
+    "huma_q_mideleg": [
+      396091,
+      32
+    ],
+    "huma_q_mie": [
+      396092,
+      32
+    ],
+    "huma_q_mip": [
+      396093,
+      32
+    ],
+    "huma_q_misa": [
+      396094,
+      32
+    ],
+    "huma_q_mode": [
+      396095,
+      2
+    ],
+    "huma_q_mscratch": [
+      396096,
+      32
+    ],
+    "huma_q_mstatus": [
+      396097,
+      32
+    ],
+    "huma_q_mtval": [
+      396098,
+      32
+    ],
+    "huma_q_mtvec": [
+      396099,
+      32
+    ],
+    "huma_q_next_mcause": [
+      396100,
+      32
+    ],
+    "huma_q_next_medeleg": [
+      396101,
+      32
+    ],
+    "huma_q_next_mepc": [
+      396102,
+      32
+    ],
+    "huma_q_next_mhartid": [
+      396103,
+      32
+    ],
+    "huma_q_next_mideleg": [
+      396104,
+      32
+    ],
+    "huma_q_next_mie": [
+      396105,
+      32
+    ],
+    "huma_q_next_mip": [
+      396106,
+      32
+    ],
+    "huma_q_next_misa": [
+      396107,
+      32
+    ],
+    "huma_q_next_mode": [
+      396108,
+      2
+    ],
+    "huma_q_next_mscratch": [
+      396109,
+      32
+    ],
+    "huma_q_next_mstatus": [
+      396110,
+      32
+    ],
+    "huma_q_next_mtval": [
+      396111,
+      32
+    ],
+    "huma_q_next_mtvec": [
+      396112,
+      32
+    ],
+    "huma_q_next_satp": [
+      396113,
+      32
+    ],
+    "huma_q_next_scause": [
+      396114,
+      32
+    ],
+    "huma_q_next_sepc": [
+      396115,
+      32
+    ],
+    "huma_q_next_sscratch": [
+      396116,
+      32
+    ],
+    "huma_q_next_stval": [
+      396117,
+      32
+    ],
+    "huma_q_next_stvec": [
+      396118,
+      32
+    ],
+    "huma_q_satp": [
+      396119,
+      32
+    ],
+    "huma_q_scause": [
+      396120,
+      32
+    ],
+    "huma_q_sepc": [
+      396121,
+      32
+    ],
+    "huma_q_sscratch": [
+      396122,
+      32
+    ],
+    "huma_q_stval": [
+      396123,
+      32
+    ],
+    "huma_q_stvec": [
+      396124,
+      32
+    ],
+    "huma_retired": [
+      396125,
+      8
+    ],
+    "huma_root_addr": [
+      396126,
+      32
+    ],
+    "huma_root_data": [
+      396127,
+      32
+    ],
+    "huma_slot_io_fence_allASID": [
+      396128,
+      8
+    ],
+    "huma_slot_io_fence_allVA": [
+      396129,
+      8
+    ],
+    "huma_slot_io_fence_instruction": [
+      396130,
+      8
+    ],
+    "huma_slot_io_fence_order": [
+      396131,
+      128
+    ],
+    "huma_slot_io_fence_translation": [
+      396132,
+      8
+    ],
+    "huma_slot_io_fetchPA_bits": [
+      396133,
+      256
+    ],
+    "huma_slot_io_fetchPA_valid": [
+      396134,
+      8
+    ],
+    "huma_slot_io_fetch_0_data": [
+      396135,
+      128
+    ],
+    "huma_slot_io_fetch_1_data": [
+      396136,
+      128
+    ],
+    "huma_slot_io_instCommit_inst": [
+      396137,
+      256
+    ],
+    "huma_slot_io_instCommit_npc": [
+      396138,
+      256
+    ],
+    "huma_slot_io_instCommit_pc": [
+      396139,
+      256
+    ],
+    "huma_slot_io_instCommit_valid": [
+      396140,
+      8
+    ],
+    "huma_slot_io_mem_read_addr": [
+      396141,
+      256
+    ],
+    "huma_slot_io_mem_read_data": [
+      396142,
+      256
+    ],
+    "huma_slot_io_mem_read_memWidth": [
+      396143,
+      48
+    ],
+    "huma_slot_io_mem_read_valid": [
+      396144,
+      8
+    ],
+    "huma_slot_io_mem_write_addr": [
+      396145,
+      256
+    ],
+    "huma_slot_io_mem_write_data": [
+      396146,
+      256
+    ],
+    "huma_slot_io_mem_write_memWidth": [
+      396147,
+      48
+    ],
+    "huma_slot_io_mem_write_valid": [
+      396148,
+      8
+    ],
+    "huma_slot_io_nextPrivilege_csr_mcause": [
+      396149,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_medeleg": [
+      396150,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_mepc": [
+      396151,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_mhartid": [
+      396152,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_mideleg": [
+      396153,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_mie": [
+      396154,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_mip": [
+      396155,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_misa": [
+      396156,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_mscratch": [
+      396157,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_mstatus": [
+      396158,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_mtval": [
+      396159,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_mtvec": [
+      396160,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_satp": [
+      396161,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_scause": [
+      396162,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_sepc": [
+      396163,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_sscratch": [
+      396164,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_stval": [
+      396165,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_csr_stvec": [
+      396166,
+      256
+    ],
+    "huma_slot_io_nextPrivilege_mode": [
+      396167,
+      16
+    ],
+    "huma_slot_io_tlb_0_addr": [
+      396168,
+      256
+    ],
+    "huma_slot_io_tlb_0_data": [
+      396169,
+      256
+    ],
+    "huma_slot_io_tlb_0_valid": [
+      396170,
+      8
+    ],
+    "huma_slot_io_tlb_1_addr": [
+      396171,
+      256
+    ],
+    "huma_slot_io_tlb_1_data": [
+      396172,
+      256
+    ],
+    "huma_slot_io_tlb_1_valid": [
+      396173,
+      8
+    ],
+    "huma_slot_io_tlb_2_addr": [
+      396174,
+      256
+    ],
+    "huma_slot_io_tlb_2_data": [
+      396175,
+      256
+    ],
+    "huma_slot_io_tlb_2_valid": [
+      396176,
+      8
+    ],
+    "huma_slot_io_tlb_3_addr": [
+      396177,
+      256
+    ],
+    "huma_slot_io_tlb_3_data": [
+      396178,
+      256
+    ],
+    "huma_slot_io_tlb_3_valid": [
+      396179,
+      8
+    ],
+    "huma_slot_io_tlb_4_addr": [
+      396180,
+      256
+    ],
+    "huma_slot_io_tlb_4_data": [
+      396181,
+      256
+    ],
+    "huma_slot_io_tlb_4_valid": [
+      396182,
+      8
+    ],
+    "huma_slot_io_tlb_5_addr": [
+      396183,
+      256
+    ],
+    "huma_slot_io_tlb_5_data": [
+      396184,
+      256
+    ],
+    "huma_slot_io_tlb_5_valid": [
+      396185,
+      8
+    ],
+    "huma_slot_io_writeback_rdAddr": [
+      396186,
+      40
+    ],
+    "huma_slot_io_writeback_rdData": [
+      396187,
+      256
+    ],
+    "huma_slot_io_writeback_rdWen": [
+      396188,
+      8
+    ],
+    "huma_slot_io_writeback_rs1Addr": [
+      396189,
+      40
+    ],
+    "huma_slot_io_writeback_rs1Data": [
+      396190,
+      256
+    ],
+    "huma_slot_io_writeback_rs2Addr": [
+      396191,
+      40
+    ],
+    "huma_slot_io_writeback_rs2Data": [
+      396192,
+      256
+    ],
+    "huma_walk_resp_q": [
+      396193,
+      260
+    ],
+    "huma_walk_result": [
+      396194,
+      130
+    ],
+    "u_core.huma_alloc": [
+      396195,
+      447
+    ],
+    "u_core.huma_csr_exception": [
+      396196,
+      1
+    ],
+    "u_core.huma_csr_interrupt": [
+      396197,
+      1
+    ],
+    "u_core.huma_csr_irq_lines": [
+      396198,
+      12
+    ],
+    "u_core.huma_csr_mcause": [
+      396199,
+      32
+    ],
+    "u_core.huma_csr_medeleg": [
+      396200,
+      32
+    ],
+    "u_core.huma_csr_mepc": [
+      396201,
+      32
+    ],
+    "u_core.huma_csr_mhartid": [
+      396202,
+      32
+    ],
+    "u_core.huma_csr_mideleg": [
+      396203,
+      32
+    ],
+    "u_core.huma_csr_mie": [
+      396204,
+      32
+    ],
+    "u_core.huma_csr_mip": [
+      396205,
+      32
+    ],
+    "u_core.huma_csr_misa": [
+      396206,
+      32
+    ],
+    "u_core.huma_csr_mode": [
+      396207,
+      2
+    ],
+    "u_core.huma_csr_mscratch": [
+      396208,
+      32
+    ],
+    "u_core.huma_csr_mstatus": [
+      396209,
+      32
+    ],
+    "u_core.huma_csr_mtval": [
+      396210,
+      32
+    ],
+    "u_core.huma_csr_mtvec": [
+      396211,
+      32
+    ],
+    "u_core.huma_csr_next_mcause": [
+      396212,
+      32
+    ],
+    "u_core.huma_csr_next_medeleg": [
+      396213,
+      32
+    ],
+    "u_core.huma_csr_next_mepc": [
+      396214,
+      32
+    ],
+    "u_core.huma_csr_next_mhartid": [
+      396215,
+      32
+    ],
+    "u_core.huma_csr_next_mideleg": [
+      396216,
+      32
+    ],
+    "u_core.huma_csr_next_mie": [
+      396217,
+      32
+    ],
+    "u_core.huma_csr_next_mip": [
+      396218,
+      32
+    ],
+    "u_core.huma_csr_next_misa": [
+      396219,
+      32
+    ],
+    "u_core.huma_csr_next_mode": [
+      396220,
+      2
+    ],
+    "u_core.huma_csr_next_mscratch": [
+      396221,
+      32
+    ],
+    "u_core.huma_csr_next_mstatus": [
+      396222,
+      32
+    ],
+    "u_core.huma_csr_next_mtval": [
+      396223,
+      32
+    ],
+    "u_core.huma_csr_next_mtvec": [
+      396224,
+      32
+    ],
+    "u_core.huma_csr_next_satp": [
+      396225,
+      32
+    ],
+    "u_core.huma_csr_next_scause": [
+      396226,
+      32
+    ],
+    "u_core.huma_csr_next_sepc": [
+      396227,
+      32
+    ],
+    "u_core.huma_csr_next_sscratch": [
+      396228,
+      32
+    ],
+    "u_core.huma_csr_next_stval": [
+      396229,
+      32
+    ],
+    "u_core.huma_csr_next_stvec": [
+      396230,
+      32
+    ],
+    "u_core.huma_csr_satp": [
+      396231,
+      32
+    ],
+    "u_core.huma_csr_scause": [
+      396232,
+      32
+    ],
+    "u_core.huma_csr_sepc": [
+      396233,
+      32
+    ],
+    "u_core.huma_csr_sscratch": [
+      396234,
+      32
+    ],
+    "u_core.huma_csr_stval": [
+      396235,
+      32
+    ],
+    "u_core.huma_csr_stvec": [
+      396236,
+      32
+    ],
+    "u_core.huma_csr_trap": [
+      396237,
+      1
+    ],
+    "u_core.huma_dec": [
+      396238,
+      447
+    ],
+    "u_core.huma_expected_pc_q": [
+      396239,
+      32
+    ],
+    "u_core.huma_f2b_q": [
+      396240,
+      3576
+    ],
+    "u_core.huma_fetch_pa": [
+      396241,
+      256
+    ],
+    "u_core.huma_fetch_valid": [
+      396242,
+      8
+    ],
+    "u_core.huma_fetch_word": [
+      396243,
+      256
+    ],
+    "u_core.huma_front": [
+      396244,
+      447
+    ],
+    "u_core.huma_ftq_q": [
+      396245,
+      28608
+    ],
+    "u_core.huma_gpr_after": [
+      396246,
+      8192
+    ],
+    "u_core.huma_gpr_agree": [
+      396247,
+      32
+    ],
+    "u_core.huma_gpr_arch": [
+      396248,
+      1024
+    ],
+    "u_core.huma_gpr_before": [
+      396249,
+      1024
+    ],
+    "u_core.huma_gpr_consistent": [
+      396250,
+      1
+    ],
+    "u_core.huma_gpr_preg": [
+      396251,
+      56
+    ],
+    "u_core.huma_gpr_rd": [
+      396252,
+      40
+    ],
+    "u_core.huma_gpr_wdata": [
+      396253,
+      256
+    ],
+    "u_core.huma_gpr_we": [
+      396254,
+      8
+    ],
+    "u_core.huma_hold_q": [
+      396255,
+      447
+    ],
+    "u_core.huma_ic": [
+      396256,
+      447
+    ],
+    "u_core.huma_inst": [
+      396257,
+      256
+    ],
+    "u_core.huma_inst_q": [
+      396258,
+      4096
+    ],
+    "u_core.huma_ipte_a0": [
+      396259,
+      32
+    ],
+    "u_core.huma_ipte_a1": [
+      396260,
+      32
+    ],
+    "u_core.huma_ipte_addr": [
+      396261,
+      512
+    ],
+    "u_core.huma_ipte_d0": [
+      396262,
+      32
+    ],
+    "u_core.huma_ipte_d1": [
+      396263,
+      32
+    ],
+    "u_core.huma_ipte_data": [
+      396264,
+      512
+    ],
+    "u_core.huma_ipte_v0": [
+      396265,
+      1
+    ],
+    "u_core.huma_ipte_v1": [
+      396266,
+      1
+    ],
+    "u_core.huma_ipte_valid": [
+      396267,
+      16
+    ],
+    "u_core.huma_iq_q": [
+      396268,
+      7152
+    ],
+    "u_core.huma_iread": [
+      396269,
+      130
+    ],
+    "u_core.huma_islot": [
+      396270,
+      8320
+    ],
+    "u_core.huma_itlb_live": [
+      396271,
+      130
+    ],
+    "u_core.huma_itlb_saved": [
+      396272,
+      130
+    ],
+    "u_core.huma_iwalk_response": [
+      396273,
+      130
+    ],
+    "u_core.huma_ld_accept": [
+      396274,
+      4
+    ],
+    "u_core.huma_ld_early": [
+      396275,
+      128
+    ],
+    "u_core.huma_ld_forward": [
+      396276,
+      128
+    ],
+    "u_core.huma_ld_history": [
+      396277,
+      13312
+    ],
+    "u_core.huma_ld_idx": [
+      396278,
+      28
+    ],
+    "u_core.huma_ld_seen": [
+      396279,
+      64
+    ],
+    "u_core.huma_ld_wb": [
+      396280,
+      416
+    ],
+    "u_core.huma_ld_word": [
+      396281,
+      2048
+    ],
+    "u_core.huma_load_addr": [
+      396282,
+      256
+    ],
+    "u_core.huma_load_data": [
+      396283,
+      256
+    ],
+    "u_core.huma_load_paddr": [
+      396284,
+      256
+    ],
+    "u_core.huma_load_ready": [
+      396285,
+      8
+    ],
+    "u_core.huma_load_valid": [
+      396286,
+      8
+    ],
+    "u_core.huma_load_width": [
+      396287,
+      48
+    ],
+    "u_core.huma_npc": [
+      396288,
+      256
+    ],
+    "u_core.huma_pc": [
+      396289,
+      256
+    ],
+    "u_core.huma_seen_q": [
+      396290,
+      1
+    ],
+    "u_core.huma_store_addr": [
+      396291,
+      256
+    ],
+    "u_core.huma_store_aligned_data": [
+      396292,
+      256
+    ],
+    "u_core.huma_store_data": [
+      396293,
+      256
+    ],
+    "u_core.huma_store_full_strb": [
+      396294,
+      40
+    ],
+    "u_core.huma_store_mask": [
+      396295,
+      256
+    ],
+    "u_core.huma_store_ready": [
+      396296,
+      8
+    ],
+    "u_core.huma_store_strb": [
+      396297,
+      32
+    ],
+    "u_core.huma_store_vaddr": [
+      396298,
+      256
+    ],
+    "u_core.huma_store_valid": [
+      396299,
+      8
+    ],
+    "u_core.huma_store_width": [
+      396300,
+      48
+    ],
+    "u_core.huma_valid": [
+      396301,
+      8
+    ]
+  },
+  "properties": [
+    [
+      "assert",
+      362346,
+      362347,
+      "verification/reference/CheckerWithAction.sv:11367.7-11367.59",
+      "$27234"
+    ],
+    [
+      "assert",
+      362348,
+      362349,
+      "verification/reference/CheckerWithAction.sv:11371.7-11371.60",
+      "$27238"
+    ],
+    [
+      "assert",
+      362350,
+      362351,
+      "verification/reference/CheckerWithAction.sv:11375.7-11375.30",
+      "$27242"
+    ],
+    [
+      "assert",
+      362352,
+      362353,
+      "verification/reference/CheckerWithAction.sv:11379.7-11379.67",
+      "$27245"
+    ],
+    [
+      "assert",
+      362354,
+      362355,
+      "verification/reference/CheckerWithAction.sv:11383.7-11383.30",
+      "$27249"
+    ],
+    [
+      "assert",
+      362356,
+      362357,
+      "verification/reference/CheckerWithAction.sv:11387.7-11387.67",
+      "$27252"
+    ],
+    [
+      "assert",
+      362358,
+      362359,
+      "verification/reference/CheckerWithAction.sv:11391.7-11391.30",
+      "$27256"
+    ],
+    [
+      "assert",
+      362360,
+      362361,
+      "verification/reference/CheckerWithAction.sv:11395.7-11395.67",
+      "$27259"
+    ],
+    [
+      "assert",
+      362362,
+      362363,
+      "verification/reference/CheckerWithAction.sv:11399.7-11399.30",
+      "$27263"
+    ],
+    [
+      "assert",
+      362364,
+      362365,
+      "verification/reference/CheckerWithAction.sv:11403.7-11403.67",
+      "$27266"
+    ],
+    [
+      "assert",
+      362366,
+      362367,
+      "verification/reference/CheckerWithAction.sv:11407.7-11407.58",
+      "$27270"
+    ],
+    [
+      "assert",
+      362368,
+      362369,
+      "verification/reference/CheckerWithAction.sv:11411.7-11411.55",
+      "$27275"
+    ],
+    [
+      "assert",
+      362370,
+      362371,
+      "verification/reference/CheckerWithAction.sv:11415.7-11415.58",
+      "$27279"
+    ],
+    [
+      "assert",
+      362372,
+      362373,
+      "verification/reference/CheckerWithAction.sv:11419.7-11419.69",
+      "$27283"
+    ],
+    [
+      "assert",
+      362374,
+      362375,
+      "verification/reference/CheckerWithAction.sv:11423.7-11423.36",
+      "$27289"
+    ],
+    [
+      "assert",
+      362376,
+      362377,
+      "verification/reference/CheckerWithAction.sv:11427.7-11427.97",
+      "$27292"
+    ],
+    [
+      "assert",
+      362378,
+      362379,
+      "verification/reference/CheckerWithAction.sv:11431.7-11431.103",
+      "$27299"
+    ],
+    [
+      "assert",
+      362380,
+      362381,
+      "verification/reference/CheckerWithAction.sv:11435.7-11435.63",
+      "$27306"
+    ],
+    [
+      "assert",
+      362382,
+      362383,
+      "verification/reference/CheckerWithAction.sv:11439.7-11439.65",
+      "$27310"
+    ],
+    [
+      "assert",
+      362384,
+      362385,
+      "verification/reference/CheckerWithAction.sv:11443.7-11443.61",
+      "$27315"
+    ],
+    [
+      "assert",
+      362386,
+      362387,
+      "verification/reference/CheckerWithAction.sv:11447.7-11447.69",
+      "$27319"
+    ],
+    [
+      "assert",
+      362388,
+      362389,
+      "verification/reference/CheckerWithAction.sv:11451.7-11451.63",
+      "$27324"
+    ],
+    [
+      "assert",
+      362390,
+      362391,
+      "verification/reference/CheckerWithAction.sv:11455.7-11455.71",
+      "$27328"
+    ],
+    [
+      "assert",
+      362392,
+      362393,
+      "verification/reference/CheckerWithAction.sv:11459.7-11459.30",
+      "$27332"
+    ],
+    [
+      "assert",
+      362394,
+      362395,
+      "verification/reference/CheckerWithAction.sv:11463.7-11463.56",
+      "$27336"
+    ],
+    [
+      "assert",
+      362396,
+      362397,
+      "verification/reference/CheckerWithAction.sv:11467.7-11467.66",
+      "$27340"
+    ],
+    [
+      "assert",
+      362398,
+      362399,
+      "verification/reference/CheckerWithAction.sv:11471.7-11471.57",
+      "$27344"
+    ],
+    [
+      "assert",
+      362400,
+      362401,
+      "verification/reference/CheckerWithAction.sv:11475.7-11475.72",
+      "$27349"
+    ],
+    [
+      "assert",
+      362402,
+      362403,
+      "verification/reference/CheckerWithAction.sv:11479.7-11479.80",
+      "$27353"
+    ],
+    [
+      "assert",
+      362404,
+      362405,
+      "verification/reference/CheckerWithAction.sv:11483.7-11483.90",
+      "$27357"
+    ],
+    [
+      "assert",
+      362406,
+      362407,
+      "verification/reference/CheckerWithAction.sv:11487.7-11487.86",
+      "$27361"
+    ],
+    [
+      "assert",
+      362408,
+      362409,
+      "verification/reference/CheckerWithAction.sv:11491.7-11491.84",
+      "$27365"
+    ],
+    [
+      "assert",
+      362410,
+      362411,
+      "verification/reference/CheckerWithAction.sv:11495.7-11495.86",
+      "$27369"
+    ],
+    [
+      "assert",
+      362412,
+      362413,
+      "verification/reference/CheckerWithAction.sv:11499.7-11499.86",
+      "$27373"
+    ],
+    [
+      "assert",
+      362414,
+      362415,
+      "verification/reference/CheckerWithAction.sv:11503.7-11503.88",
+      "$27377"
+    ],
+    [
+      "assert",
+      362416,
+      362417,
+      "verification/reference/CheckerWithAction.sv:11507.7-11507.82",
+      "$27381"
+    ],
+    [
+      "assert",
+      362418,
+      362419,
+      "verification/reference/CheckerWithAction.sv:11511.7-11511.92",
+      "$27385"
+    ],
+    [
+      "assert",
+      362420,
+      362421,
+      "verification/reference/CheckerWithAction.sv:11515.7-11515.78",
+      "$27389"
+    ],
+    [
+      "assert",
+      362422,
+      362423,
+      "verification/reference/CheckerWithAction.sv:11519.7-11519.78",
+      "$27393"
+    ],
+    [
+      "assert",
+      362424,
+      362425,
+      "verification/reference/CheckerWithAction.sv:11523.7-11523.80",
+      "$27397"
+    ],
+    [
+      "assert",
+      362426,
+      362427,
+      "verification/reference/CheckerWithAction.sv:11527.7-11527.84",
+      "$27401"
+    ],
+    [
+      "assert",
+      362428,
+      362429,
+      "verification/reference/CheckerWithAction.sv:11531.7-11531.82",
+      "$27405"
+    ],
+    [
+      "assert",
+      362430,
+      362431,
+      "verification/reference/CheckerWithAction.sv:11535.7-11535.86",
+      "$27409"
+    ],
+    [
+      "assert",
+      362432,
+      362433,
+      "verification/reference/CheckerWithAction.sv:11539.7-11539.86",
+      "$27413"
+    ],
+    [
+      "assert",
+      362434,
+      362435,
+      "verification/reference/CheckerWithAction.sv:11543.7-11543.92",
+      "$27417"
+    ],
+    [
+      "assert",
+      362436,
+      362437,
+      "verification/reference/CheckerWithAction.sv:11547.7-11547.84",
+      "$27421"
+    ],
+    [
+      "assert",
+      362438,
+      362439,
+      "verification/reference/CheckerWithAction.sv:11551.7-11551.82",
+      "$27425"
+    ],
+    [
+      "assert",
+      362440,
+      362441,
+      "verification/reference/CheckerWithAction.sv:11555.7-11555.80",
+      "$27429"
+    ],
+    [
+      "assert",
+      362442,
+      362443,
+      "verification/reference/CheckerWithAction.sv:11559.7-11559.82",
+      "$27433"
+    ],
+    [
+      "assert",
+      362444,
+      362445,
+      "verification/reference/CheckerWithAction.sv:11563.7-11563.86",
+      "$27437"
+    ],
+    [
+      "assert",
+      362446,
+      362447,
+      "verification/reference/CheckerWithAction.sv:11567.7-11567.78",
+      "$27441"
+    ],
+    [
+      "assert",
+      362448,
+      362449,
+      "verification/reference/CheckerWithAction.sv:11571.7-11571.78",
+      "$27445"
+    ],
+    [
+      "assert",
+      362450,
+      362451,
+      "verification/reference/CheckerWithAction.sv:11575.7-11575.88",
+      "$27449"
+    ],
+    [
+      "assert",
+      362452,
+      362453,
+      "verification/reference/CheckerWithAction.sv:11579.7-11579.80",
+      "$27453"
+    ],
+    [
+      "assert",
+      362454,
+      362455,
+      "verification/reference/CheckerWithAction.sv:11583.7-11583.88",
+      "$27457"
+    ],
+    [
+      "assert",
+      362456,
+      362457,
+      "verification/reference/CheckerWithAction.sv:11587.7-11587.88",
+      "$27461"
+    ],
+    [
+      "assert",
+      362458,
+      362459,
+      "verification/reference/CheckerWithAction.sv:11591.7-11591.88",
+      "$27465"
+    ],
+    [
+      "assert",
+      362460,
+      362461,
+      "verification/reference/CheckerWithAction.sv:11595.7-11595.88",
+      "$27469"
+    ],
+    [
+      "assert",
+      362462,
+      362463,
+      "verification/reference/CheckerWithAction.sv:11599.7-11599.90",
+      "$27473"
+    ],
+    [
+      "assert",
+      362464,
+      362465,
+      "verification/reference/CheckerWithAction.sv:11603.7-11603.90",
+      "$27477"
+    ],
+    [
+      "assert",
+      362466,
+      362467,
+      "verification/reference/CheckerWithAction.sv:11607.7-11607.90",
+      "$27481"
+    ],
+    [
+      "assert",
+      362468,
+      362469,
+      "verification/reference/CheckerWithAction.sv:11611.7-11611.90",
+      "$27485"
+    ],
+    [
+      "assert",
+      362470,
+      362471,
+      "verification/reference/CheckerWithAction.sv:11615.7-11615.45",
+      "$27491"
+    ],
+    [
+      "assert",
+      362472,
+      362473,
+      "verification/reference/CheckerWithAction.sv:11619.7-11619.66",
+      "$27495"
+    ],
+    [
+      "assert",
+      362474,
+      362475,
+      "verification/reference/CheckerWithAction.sv:11623.7-11623.45",
+      "$27501"
+    ],
+    [
+      "assert",
+      362476,
+      362477,
+      "verification/reference/CheckerWithAction.sv:11627.7-11627.66",
+      "$27505"
+    ],
+    [
+      "assert",
+      362478,
+      362479,
+      "verification/reference/CheckerWithAction.sv:11631.7-11631.60",
+      "$27510"
+    ],
+    [
+      "assert",
+      362480,
+      362481,
+      "verification/reference/CheckerWithAction.sv:11635.7-11635.37",
+      "$27514"
+    ],
+    [
+      "assert",
+      362482,
+      362483,
+      "verification/reference/CheckerWithAction.sv:11639.7-11639.64",
+      "$27519"
+    ],
+    [
+      "assert",
+      362484,
+      362485,
+      "verification/reference/CheckerWithAction.sv:11643.7-11643.64",
+      "$27523"
+    ],
+    [
+      "assert",
+      362486,
+      362487,
+      "verification/reference/CheckerWithAction.sv:11647.7-11647.47",
+      "$27527"
+    ],
+    [
+      "assert",
+      364026,
+      364027,
+      "verification/rtl/huma_pc.svh:50.39-50.81",
+      "$419879"
+    ],
+    [
+      "assert",
+      364028,
+      364029,
+      "verification/rtl/huma_pc.svh:51.26-51.66",
+      "$419882"
+    ],
+    [
+      "assert",
+      364030,
+      364031,
+      "verification/rtl/huma_pc.svh:53.26-53.82",
+      "$419885"
+    ],
+    [
+      "assert",
+      364032,
+      364033,
+      "verification/rtl/huma_pc.svh:53.26-53.82",
+      "$419889"
+    ],
+    [
+      "assert",
+      364034,
+      364035,
+      "verification/rtl/huma_pc.svh:53.26-53.82",
+      "$419893"
+    ],
+    [
+      "assert",
+      364036,
+      364037,
+      "verification/rtl/huma_pc.svh:53.26-53.82",
+      "$419897"
+    ],
+    [
+      "assert",
+      364038,
+      364039,
+      "verification/rtl/huma_pc.svh:53.26-53.82",
+      "$419901"
+    ],
+    [
+      "assert",
+      364040,
+      364041,
+      "verification/rtl/huma_pc.svh:53.26-53.82",
+      "$419905"
+    ],
+    [
+      "assert",
+      364042,
+      364043,
+      "verification/rtl/huma_pc.svh:53.26-53.82",
+      "$419909"
+    ],
+    [
+      "assert",
+      364176,
+      364177,
+      "verification/rtl/huma_fetch.svh:104.7-104.39",
+      "$426797"
+    ],
+    [
+      "assert",
+      364178,
+      364179,
+      "verification/rtl/huma_fetch.svh:105.7-105.33",
+      "$426800"
+    ],
+    [
+      "assert",
+      364180,
+      364181,
+      "verification/rtl/huma_fetch.svh:106.7-106.48",
+      "$426803"
+    ],
+    [
+      "assert",
+      364182,
+      364183,
+      "verification/rtl/huma_fetch.svh:107.7-107.83",
+      "$426806"
+    ],
+    [
+      "assert",
+      364186,
+      364187,
+      "verification/rtl/huma_fetch.svh:104.7-104.39",
+      "$426840"
+    ],
+    [
+      "assert",
+      364188,
+      364189,
+      "verification/rtl/huma_fetch.svh:105.7-105.33",
+      "$426843"
+    ],
+    [
+      "assert",
+      364190,
+      364191,
+      "verification/rtl/huma_fetch.svh:106.7-106.48",
+      "$426846"
+    ],
+    [
+      "assert",
+      364192,
+      364193,
+      "verification/rtl/huma_fetch.svh:107.7-107.83",
+      "$426849"
+    ],
+    [
+      "assert",
+      364196,
+      364197,
+      "verification/rtl/huma_fetch.svh:104.7-104.39",
+      "$426883"
+    ],
+    [
+      "assert",
+      364198,
+      364199,
+      "verification/rtl/huma_fetch.svh:105.7-105.33",
+      "$426886"
+    ],
+    [
+      "assert",
+      364200,
+      364201,
+      "verification/rtl/huma_fetch.svh:106.7-106.48",
+      "$426889"
+    ],
+    [
+      "assert",
+      364202,
+      364203,
+      "verification/rtl/huma_fetch.svh:107.7-107.83",
+      "$426892"
+    ],
+    [
+      "assert",
+      364206,
+      364207,
+      "verification/rtl/huma_fetch.svh:104.7-104.39",
+      "$426926"
+    ],
+    [
+      "assert",
+      364208,
+      364209,
+      "verification/rtl/huma_fetch.svh:105.7-105.33",
+      "$426929"
+    ],
+    [
+      "assert",
+      364210,
+      364211,
+      "verification/rtl/huma_fetch.svh:106.7-106.48",
+      "$426932"
+    ],
+    [
+      "assert",
+      364212,
+      364213,
+      "verification/rtl/huma_fetch.svh:107.7-107.83",
+      "$426935"
+    ],
+    [
+      "assert",
+      364216,
+      364217,
+      "verification/rtl/huma_fetch.svh:104.7-104.39",
+      "$426969"
+    ],
+    [
+      "assert",
+      364218,
+      364219,
+      "verification/rtl/huma_fetch.svh:105.7-105.33",
+      "$426972"
+    ],
+    [
+      "assert",
+      364220,
+      364221,
+      "verification/rtl/huma_fetch.svh:106.7-106.48",
+      "$426975"
+    ],
+    [
+      "assert",
+      364222,
+      364223,
+      "verification/rtl/huma_fetch.svh:107.7-107.83",
+      "$426978"
+    ],
+    [
+      "assert",
+      364226,
+      364227,
+      "verification/rtl/huma_fetch.svh:104.7-104.39",
+      "$427012"
+    ],
+    [
+      "assert",
+      364228,
+      364229,
+      "verification/rtl/huma_fetch.svh:105.7-105.33",
+      "$427015"
+    ],
+    [
+      "assert",
+      364230,
+      364231,
+      "verification/rtl/huma_fetch.svh:106.7-106.48",
+      "$427018"
+    ],
+    [
+      "assert",
+      364232,
+      364233,
+      "verification/rtl/huma_fetch.svh:107.7-107.83",
+      "$427021"
+    ],
+    [
+      "assert",
+      364236,
+      364237,
+      "verification/rtl/huma_fetch.svh:104.7-104.39",
+      "$427055"
+    ],
+    [
+      "assert",
+      364238,
+      364239,
+      "verification/rtl/huma_fetch.svh:105.7-105.33",
+      "$427058"
+    ],
+    [
+      "assert",
+      364240,
+      364241,
+      "verification/rtl/huma_fetch.svh:106.7-106.48",
+      "$427061"
+    ],
+    [
+      "assert",
+      364242,
+      364243,
+      "verification/rtl/huma_fetch.svh:107.7-107.83",
+      "$427064"
+    ],
+    [
+      "assert",
+      364246,
+      364247,
+      "verification/rtl/huma_fetch.svh:104.7-104.39",
+      "$427098"
+    ],
+    [
+      "assert",
+      364248,
+      364249,
+      "verification/rtl/huma_fetch.svh:105.7-105.33",
+      "$427101"
+    ],
+    [
+      "assert",
+      364250,
+      364251,
+      "verification/rtl/huma_fetch.svh:106.7-106.48",
+      "$427104"
+    ],
+    [
+      "assert",
+      364252,
+      364253,
+      "verification/rtl/huma_fetch.svh:107.7-107.83",
+      "$427107"
+    ],
+    [
+      "assert",
+      364896,
+      364897,
+      "verification/rtl/huma_action.svh:10.5-10.41",
+      "$5059"
+    ],
+    [
+      "assert",
+      364898,
+      364899,
+      "verification/rtl/huma_action.svh:11.5-11.64",
+      "$5061"
+    ],
+    [
+      "assert",
+      364900,
+      364901,
+      "verification/rtl/huma_action.svh:43.7-43.37",
+      "$5071"
+    ],
+    [
+      "assert",
+      364902,
+      364903,
+      "verification/rtl/huma_action.svh:44.7-44.43",
+      "$5073"
+    ],
+    [
+      "assert",
+      364904,
+      364905,
+      "verification/rtl/huma_action.svh:47.7-47.37",
+      "$5076"
+    ],
+    [
+      "assert",
+      364906,
+      364907,
+      "verification/rtl/huma_action.svh:48.7-48.42",
+      "$5078"
+    ],
+    [
+      "assert",
+      364912,
+      364913,
+      "verification/rtl/huma_action.svh:43.7-43.37",
+      "$5193"
+    ],
+    [
+      "assert",
+      364914,
+      364915,
+      "verification/rtl/huma_action.svh:44.7-44.43",
+      "$5195"
+    ],
+    [
+      "assert",
+      364916,
+      364917,
+      "verification/rtl/huma_action.svh:47.7-47.37",
+      "$5198"
+    ],
+    [
+      "assert",
+      364918,
+      364919,
+      "verification/rtl/huma_action.svh:48.7-48.42",
+      "$5200"
+    ],
+    [
+      "assert",
+      364924,
+      364925,
+      "verification/rtl/huma_action.svh:43.7-43.37",
+      "$5315"
+    ],
+    [
+      "assert",
+      364926,
+      364927,
+      "verification/rtl/huma_action.svh:44.7-44.43",
+      "$5317"
+    ],
+    [
+      "assert",
+      364928,
+      364929,
+      "verification/rtl/huma_action.svh:47.7-47.37",
+      "$5320"
+    ],
+    [
+      "assert",
+      364930,
+      364931,
+      "verification/rtl/huma_action.svh:48.7-48.42",
+      "$5322"
+    ],
+    [
+      "assert",
+      364936,
+      364937,
+      "verification/rtl/huma_action.svh:43.7-43.37",
+      "$5437"
+    ],
+    [
+      "assert",
+      364938,
+      364939,
+      "verification/rtl/huma_action.svh:44.7-44.43",
+      "$5439"
+    ],
+    [
+      "assert",
+      364940,
+      364941,
+      "verification/rtl/huma_action.svh:47.7-47.37",
+      "$5442"
+    ],
+    [
+      "assert",
+      364942,
+      364943,
+      "verification/rtl/huma_action.svh:48.7-48.42",
+      "$5444"
+    ],
+    [
+      "assert",
+      364948,
+      364949,
+      "verification/rtl/huma_action.svh:43.7-43.37",
+      "$5559"
+    ],
+    [
+      "assert",
+      364950,
+      364951,
+      "verification/rtl/huma_action.svh:44.7-44.43",
+      "$5561"
+    ],
+    [
+      "assert",
+      364952,
+      364953,
+      "verification/rtl/huma_action.svh:47.7-47.37",
+      "$5564"
+    ],
+    [
+      "assert",
+      364954,
+      364955,
+      "verification/rtl/huma_action.svh:48.7-48.42",
+      "$5566"
+    ],
+    [
+      "assert",
+      364962,
+      364963,
+      "verification/rtl/huma_action.svh:43.7-43.37",
+      "$5681"
+    ],
+    [
+      "assert",
+      364964,
+      364965,
+      "verification/rtl/huma_action.svh:44.7-44.43",
+      "$5683"
+    ],
+    [
+      "assert",
+      364966,
+      364967,
+      "verification/rtl/huma_action.svh:47.7-47.37",
+      "$5686"
+    ],
+    [
+      "assert",
+      364968,
+      364969,
+      "verification/rtl/huma_action.svh:48.7-48.42",
+      "$5688"
+    ],
+    [
+      "assert",
+      364974,
+      364975,
+      "verification/rtl/huma_action.svh:43.7-43.37",
+      "$5803"
+    ],
+    [
+      "assert",
+      364976,
+      364977,
+      "verification/rtl/huma_action.svh:44.7-44.43",
+      "$5805"
+    ],
+    [
+      "assert",
+      364978,
+      364979,
+      "verification/rtl/huma_action.svh:47.7-47.37",
+      "$5808"
+    ],
+    [
+      "assert",
+      364980,
+      364981,
+      "verification/rtl/huma_action.svh:48.7-48.42",
+      "$5810"
+    ],
+    [
+      "assert",
+      364986,
+      364987,
+      "verification/rtl/huma_action.svh:43.7-43.37",
+      "$5925"
+    ],
+    [
+      "assert",
+      364988,
+      364989,
+      "verification/rtl/huma_action.svh:44.7-44.43",
+      "$5927"
+    ],
+    [
+      "assert",
+      364990,
+      364991,
+      "verification/rtl/huma_action.svh:47.7-47.37",
+      "$5930"
+    ],
+    [
+      "assert",
+      364992,
+      364993,
+      "verification/rtl/huma_action.svh:48.7-48.42",
+      "$5932"
+    ]
+  ],
+  "memories": {
+    "u_mem.u_axi.u_axi.u_llc.u_core.u_tables.data_q": 21,
+    "u_mem.u_axi.u_axi.u_llc.u_core.u_tables.dirty_q": 22,
+    "u_mem.u_axi.u_axi.u_llc.u_core.u_tables.repl_q": 23,
+    "u_mem.u_axi.u_axi.u_llc.u_core.u_tables.tag_q": 24,
+    "u_mem.u_axi.u_axi.u_llc.u_core.u_tables.valid_q": 25
+  },
+  "checker_lines": [
+    11367,
+    11371,
+    11375,
+    11379,
+    11383,
+    11387,
+    11391,
+    11395,
+    11399,
+    11403,
+    11407,
+    11411,
+    11415,
+    11419,
+    11423,
+    11427,
+    11431,
+    11435,
+    11439,
+    11443,
+    11447,
+    11451,
+    11455,
+    11459,
+    11463,
+    11467,
+    11471,
+    11475,
+    11479,
+    11483,
+    11487,
+    11491,
+    11495,
+    11499,
+    11503,
+    11507,
+    11511,
+    11515,
+    11519,
+    11523,
+    11527,
+    11531,
+    11535,
+    11539,
+    11543,
+    11547,
+    11551,
+    11555,
+    11559,
+    11563,
+    11567,
+    11571,
+    11575,
+    11579,
+    11583,
+    11587,
+    11591,
+    11595,
+    11599,
+    11603,
+    11607,
+    11611,
+    11615,
+    11619,
+    11623,
+    11627,
+    11631,
+    11635,
+    11639,
+    11643,
+    11647
+  ],
+  "circuit_sha256": "12230cdc6cfee926cb1938245f4a5c928464d37dbb5d1be0b88f632dcde5a0d0"
+}

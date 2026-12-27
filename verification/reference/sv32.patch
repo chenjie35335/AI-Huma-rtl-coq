@@ -1,0 +1,91 @@
+--- a/src/main/scala/rvspeccore/core/RVConfig.scala
++++ b/src/main/scala/rvspeccore/core/RVConfig.scala
+@@ -188,7 +188,8 @@
+     val checkFences: Boolean      = raw.contains("CheckFences")
+   }
+ 
+-  require(!functions.svade || (functions.tlb && XLEN == 64), "Svade requires an RV64 TLB")
++  require(!functions.svade || functions.tlb, "Svade requires a TLB")
++  require(!functions.tlb || XLEN != 32 || functions.svade, "Sv32 requires Svade")
+   require(!formal.checkPTE || (functions.tlb && XLEN == 64), "CheckPTE requires an RV64 TLB")
+ 
+   require(
+--- a/src/main/scala/rvspeccore/core/spec/instset/csr/CSRSupport.scala
++++ b/src/main/scala/rvspeccore/core/spec/instset/csr/CSRSupport.scala
+@@ -114,7 +114,7 @@
+             if (info eq CSRInfos.satp) {
+               val supported = if (XLEN == 64) {
+                 candidate(63, 60) === 0.U || (config.functions.tlb.B && candidate(63, 60) === 8.U)
+-              } else { !candidate(31) } // no Sv32 walker is implemented
++              } else { !candidate(31) || config.functions.tlb.B }
+               when(supported) { assignCandidate() }
+             } else if (info eq CSRInfos.dpc) {
+               nextCSR := candidate & Mux(now.privilege.csr.IALIGN === 32.U, ~3.U(XLEN.W), ~1.U(XLEN.W))
+--- a/src/main/scala/rvspeccore/core/tool/LoadStore.scala
++++ b/src/main/scala/rvspeccore/core/tool/LoadStore.scala
+@@ -82,7 +82,7 @@
+     val translated = WireInit(true.B)
+     val denied = WireInit(false.B)
+     if (config.functions.tlb) {
+-      when(aligned && mode < 3.U && now.privilege.csr.satp(63, 60) === 8.U) {
++      when(aligned && mode < 3.U && translationEnabled) {
+         val (ok, addr, fault) = walk(dataVA, Mux(dataStore, Store, Load), mode, 0)
+         translated := ok
+         denied := fault
+@@ -114,7 +114,7 @@
+   }
+ 
+   def iFetchTrans(addr: UInt, port: Int = 1): (Bool, UInt) = {
+-    val vmEnable = now.privilege.csr.satp.asTypeOf(new SatpStruct).mode === 8.U &&
++    val vmEnable = translationEnabled &&
+       now.privilege.mode < PrivilegeLevel.Machine.asUInt
+     val success = WireInit(true.B)
+     val pa = WireInit(addr)
+@@ -258,7 +258,46 @@
+   }
+ 
+   // Return translation success, physical address and implicit access fault.
+-  def walk(va: UInt, kind: UInt, mode: UInt, port: Int): (Bool, UInt, Bool) = {
++  def walk(va: UInt, kind: UInt, mode: UInt, port: Int): (Bool, UInt, Bool) =
++    if (XLEN == 32) walkSv32(va, kind, mode, port) else walkSv39(va, kind, mode, port)
++
++  def translationEnabled: Bool =
++    if (XLEN == 32) now.privilege.csr.satp(31) else now.privilege.csr.satp(63, 60) === 8.U
++
++  // Huma implements a 32-bit physical bus. The root uses satp.PPN[19:0].
++  // Out-of-range PTE PPNs fault. Slot 0 of each three-slot group is unused.
++  private def walkSv32(va: UInt, kind: UInt, mode: UInt, port: Int): (Bool, UInt, Bool) = {
++    require(config.functions.svade)
++    val ok = WireInit(false.B)
++    val pa = WireInit(0.U(32.W))
++    var active = true.B
++    var ppn = now.privilege.csr.satp(19, 0)
++    for (level <- 1 to 0 by -1) {
++      val start = 12 + level * 10
++      val query = tlb.get.Anotherread(port * 3 + 2 - level)
++      val raw = query.data
++      val flags = raw(7, 0).asTypeOf(new PTEFlag)
++      val valid = flags.v && !(flags.w && !flags.r) && !raw(31, 30).orR
++      val leaf = flags.r || flags.x
++      val aligned = if (level == 0) true.B else !raw(19, 10).orR
++      val accessed = flags.a && (kind =/= 2.U || flags.d)
++      val permitted = LegalAddrStep5((port != 0).B, mode, flags, kind)
++      when(active) {
++        query.valid := true.B
++        query.addr := Cat(ppn, va(start + 9, start), 0.U(2.W))
++        query.memWidth := 32.U
++        when(valid && leaf && aligned && accessed && permitted) {
++          ok := true.B
++          pa := Cat(raw(29, 10 + 10 * level), va(start - 1, 0))
++        }
++      }
++      active = active && valid && !leaf && !(flags.u || flags.a || flags.d)
++      ppn = raw(29, 10)
++    }
++    (ok, pa, false.B)
++  }
++
++  private def walkSv39(va: UInt, kind: UInt, mode: UInt, port: Int): (Bool, UInt, Bool) = {
+     val ok = WireInit(false.B)
+     val pa = WireInit(0.U(XLEN.W))
+     val denied = WireInit(false.B)

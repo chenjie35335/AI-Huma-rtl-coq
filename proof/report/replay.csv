@@ -1,0 +1,167 @@
+﻿脚本组,用例,观察结果,脚本输出原文
+alignment,alignment_00008103,无报错,alignment_00008103 1 0 []
+alignment,alignment_00009103,无报错,alignment_00009103 2 0 []
+alignment,alignment_0000a103,无报错,alignment_0000a103 4 0 []
+alignment,alignment_0000c103,无报错,alignment_0000c103 1 0 []
+alignment,alignment_0000d103,无报错,alignment_0000d103 2 0 []
+alignment,alignment_00108103,无报错,alignment_00108103 1 1 []
+alignment,alignment_00109103,出现差异,"alignment_00109103 2 1 [(665, 17), (665, 24), (665, 25), (665, 33), (665, 39), (665, 40), (665, 41), (665, 49), (665, 67)]"
+alignment,alignment_0010a103,出现差异,"alignment_0010a103 4 1 [(665, 17), (665, 24), (665, 25), (665, 33), (665, 39), (665, 40), (665, 41), (665, 49), (665, 67)]"
+alignment,alignment_0010c103,无报错,alignment_0010c103 1 1 []
+alignment,alignment_0010d103,出现差异,"alignment_0010d103 2 1 [(665, 17), (665, 24), (665, 25), (665, 33), (665, 39), (665, 40), (665, 41), (665, 49), (665, 67)]"
+alignment,alignment_00208023,无报错,alignment_00208023 1 0 []
+alignment,alignment_002080a3,无报错,alignment_002080a3 1 1 []
+alignment,alignment_00208103,无报错,alignment_00208103 1 2 []
+alignment,alignment_00208123,无报错,alignment_00208123 1 2 []
+alignment,alignment_002081a3,无报错,alignment_002081a3 1 3 []
+alignment,alignment_00209023,无报错,alignment_00209023 2 0 []
+alignment,alignment_002090a3,出现差异,"alignment_002090a3 2 1 [(475, 18), (475, 24), (475, 25), (475, 33), (475, 39), (475, 40), (475, 41), (475, 49)]"
+alignment,alignment_00209103,无报错,alignment_00209103 2 2 []
+alignment,alignment_00209123,无报错,alignment_00209123 2 2 []
+alignment,alignment_002091a3,出现差异,"alignment_002091a3 2 3 [(475, 18), (475, 24), (475, 25), (475, 33), (475, 39), (475, 40), (475, 41), (475, 49)]"
+alignment,alignment_0020a023,无报错,alignment_0020a023 4 0 []
+alignment,alignment_0020a0a3,出现差异,"alignment_0020a0a3 4 1 [(475, 18), (475, 24), (475, 25), (475, 33), (475, 39), (475, 40), (475, 41), (475, 49)]"
+alignment,alignment_0020a103,出现差异,"alignment_0020a103 4 2 [(665, 17), (665, 24), (665, 25), (665, 33), (665, 39), (665, 40), (665, 41), (665, 49), (665, 67)]"
+alignment,alignment_0020a123,出现差异,"alignment_0020a123 4 2 [(475, 18), (475, 24), (475, 25), (475, 33), (475, 39), (475, 40), (475, 41), (475, 49)]"
+alignment,alignment_0020a1a3,出现差异,"alignment_0020a1a3 4 3 [(475, 18), (475, 24), (475, 25), (475, 33), (475, 39), (475, 40), (475, 41), (475, 49)]"
+alignment,alignment_0020c103,无报错,alignment_0020c103 1 2 []
+alignment,alignment_0020d103,无报错,alignment_0020d103 2 2 []
+alignment,alignment_00308103,无报错,alignment_00308103 1 3 []
+alignment,alignment_00309103,出现差异,"alignment_00309103 2 3 [(665, 17), (665, 24), (665, 25), (665, 33), (665, 39), (665, 40), (665, 41), (665, 49), (665, 67)]"
+alignment,alignment_0030a103,出现差异,"alignment_0030a103 4 3 [(665, 17), (665, 24), (665, 25), (665, 33), (665, 39), (665, 40), (665, 41), (665, 49), (665, 67)]"
+alignment,alignment_0030c103,无报错,alignment_0030c103 1 3 []
+alignment,alignment_0030d103,出现差异,"alignment_0030d103 2 3 [(665, 17), (665, 24), (665, 25), (665, 33), (665, 39), (665, 40), (665, 41), (665, 49), (665, 67)]"
+csr_priv,debug_csr,出现差异,"debug_csr [(285, 41)]"
+csr_priv,mhartid_write,出现差异,"mhartid_write [(285, 24), (285, 25), (285, 33), (285, 40), (285, 49)]"
+csr_priv,priv_s_100,无报错,priv_s_100 []
+csr_priv,priv_s_104,无报错,priv_s_104 []
+csr_priv,priv_s_105,无报错,priv_s_105 []
+csr_priv,priv_s_140,无报错,priv_s_140 []
+csr_priv,priv_s_141,无报错,priv_s_141 []
+csr_priv,priv_s_142,无报错,priv_s_142 []
+csr_priv,priv_s_143,无报错,priv_s_143 []
+csr_priv,priv_s_144,无报错,priv_s_144 []
+csr_priv,priv_s_180,无报错,priv_s_180 []
+csr_priv,priv_s_300,出现差异,"priv_s_300 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_301,出现差异,"priv_s_301 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_302,出现差异,"priv_s_302 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_303,出现差异,"priv_s_303 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_304,出现差异,"priv_s_304 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_305,出现差异,"priv_s_305 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_340,出现差异,"priv_s_340 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_341,出现差异,"priv_s_341 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_342,出现差异,"priv_s_342 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_343,出现差异,"priv_s_343 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_344,出现差异,"priv_s_344 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_s_f14,出现差异,"priv_s_f14 [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,priv_u_100,出现差异,"priv_u_100 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_104,出现差异,"priv_u_104 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_105,出现差异,"priv_u_105 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_140,出现差异,"priv_u_140 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_141,出现差异,"priv_u_141 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_142,出现差异,"priv_u_142 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_143,出现差异,"priv_u_143 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_144,出现差异,"priv_u_144 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_180,出现差异,"priv_u_180 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_300,出现差异,"priv_u_300 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_301,出现差异,"priv_u_301 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_302,出现差异,"priv_u_302 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_303,出现差异,"priv_u_303 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_304,出现差异,"priv_u_304 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_305,出现差异,"priv_u_305 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_340,出现差异,"priv_u_340 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_341,出现差异,"priv_u_341 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_342,出现差异,"priv_u_342 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_343,出现差异,"priv_u_343 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_344,出现差异,"priv_u_344 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,priv_u_f14,出现差异,"priv_u_f14 [(825, 24), (825, 25), (825, 27), (825, 33), (825, 40), (825, 49), (825, 67)]"
+csr_priv,satp_tvm,出现差异,"satp_tvm [(1455, 24), (1455, 25), (1455, 27), (1455, 33), (1455, 40), (1455, 49), (1455, 67)]"
+csr_priv,unknown_csr,出现差异,"unknown_csr [(285, 41)]"
+encoding,00000017,无报错,00000017 first=28 errors=[]
+encoding,00000037,无报错,00000037 first=28 errors=[]
+encoding,00000093,无报错,00000093 first=28 errors=[]
+encoding,00001013,无报错,00001013 first=28 errors=[]
+encoding,000010e7,出现差异,"000010e7 first=29 errors=[25, 33, 40, 49, 67]"
+encoding,0000200f,出现差异,"0000200f first=28 errors=[24, 25, 33, 40, 49]"
+encoding,00002063,出现差异,"00002063 first=29 errors=[25, 33, 40, 49]"
+encoding,000020e7,出现差异,"000020e7 first=29 errors=[25, 33, 40, 49, 67]"
+encoding,0000300f,出现差异,"0000300f first=28 errors=[24, 25, 33, 40, 49]"
+encoding,00003023,出现差异,"00003023 first=29 errors=[18, 24, 25, 33, 40, 49]"
+encoding,00003063,出现差异,"00003063 first=29 errors=[25, 33, 40, 49]"
+encoding,00003083,出现差异,"00003083 first=47 errors=[17, 24, 25, 33, 40, 49, 67]"
+encoding,000030e7,出现差异,"000030e7 first=29 errors=[25, 33, 40, 49, 67]"
+encoding,0000400f,出现差异,"0000400f first=28 errors=[24, 25, 33, 40, 49]"
+encoding,00004023,出现差异,"00004023 first=29 errors=[18, 24, 25, 33, 40, 49]"
+encoding,00004073,出现差异,"00004073 first=28 errors=[24, 25, 33, 40, 49]"
+encoding,00004093,无报错,00004093 first=28 errors=[]
+encoding,000040e7,出现差异,"000040e7 first=29 errors=[25, 33, 40, 49, 67]"
+encoding,0000500f,出现差异,"0000500f first=28 errors=[24, 25, 33, 40, 49]"
+encoding,00005023,出现差异,"00005023 first=29 errors=[18, 24, 25, 33, 40, 49]"
+encoding,000050e7,出现差异,"000050e7 first=29 errors=[25, 33, 40, 49, 67]"
+encoding,0000600f,出现差异,"0000600f first=28 errors=[24, 25, 33, 40, 49]"
+encoding,00006023,出现差异,"00006023 first=29 errors=[18, 24, 25, 33, 40, 49]"
+encoding,00006083,出现差异,"00006083 first=47 errors=[17, 24, 25, 33, 40, 49, 67]"
+encoding,000060e7,出现差异,"000060e7 first=29 errors=[25, 33, 40, 49, 67]"
+encoding,0000700f,出现差异,"0000700f first=28 errors=[24, 25, 33, 40, 49]"
+encoding,00007023,出现差异,"00007023 first=29 errors=[18, 24, 25, 33, 40, 49]"
+encoding,00007083,出现差异,"00007083 first=47 errors=[17, 24, 25, 33, 40, 49, 67]"
+encoding,000070e7,出现差异,"000070e7 first=29 errors=[25, 33, 40, 49, 67]"
+encoding,00200073,出现差异,"00200073 first=28 errors=[24, 25, 33, 40, 49]"
+encoding,020000b3,无报错,020000b3 first=29 errors=[]
+encoding,02001093,出现差异,"02001093 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,020040b3,无报错,020040b3 first=44 errors=[]
+encoding,02005093,出现差异,"02005093 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,040000b3,出现差异,"040000b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,040010b3,出现差异,"040010b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,040020b3,出现差异,"040020b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,040030b3,出现差异,"040030b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,040040b3,出现差异,"040040b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,040050b3,出现差异,"040050b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,040060b3,出现差异,"040060b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,040070b3,出现差异,"040070b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,100020af,出现差异,"100020af first=47 errors=[24, 25, 33, 40, 49, 67]"
+encoding,400000b3,无报错,400000b3 first=28 errors=[]
+encoding,40001093,出现差异,"40001093 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,400010b3,出现差异,"400010b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,400020b3,出现差异,"400020b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,400030b3,出现差异,"400030b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,400040b3,出现差异,"400040b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,40005093,无报错,40005093 first=28 errors=[]
+encoding,400050b3,无报错,400050b3 first=28 errors=[]
+encoding,400060b3,出现差异,"400060b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,400070b3,出现差异,"400070b3 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,42001093,出现差异,"42001093 first=28 errors=[24, 25, 33, 40, 49, 67]"
+encoding,42005093,出现差异,"42005093 first=28 errors=[24, 25, 33, 40, 49, 67]"
+illegal_tval,illegal_cause_306,出现差异,"illegal_cause_306 [24, 25, 33, 40, 41, 49, 67]"
+illegal_tval,illegal_cause_3a0,出现差异,"illegal_cause_3a0 [24, 25, 33, 40, 41, 49, 67]"
+illegal_tval,illegal_cause_b00,出现差异,"illegal_cause_b00 [24, 25, 33, 40, 41, 49, 67]"
+illegal_tval,illegal_cause_c00,出现差异,"illegal_cause_c00 [24, 25, 33, 40, 41, 49, 67]"
+illegal_tval,illegal_cause_f11,出现差异,"illegal_cause_f11 [24, 25, 33, 40, 41, 49, 67]"
+illegal_tval,illegal_cause_f12,出现差异,"illegal_cause_f12 [24, 25, 33, 40, 41, 49, 67]"
+illegal_tval,illegal_tval_m_00000000,无报错,illegal_tval_m_00000000 []
+illegal_tval,illegal_tval_m_00010000,出现差异,illegal_tval_m_00010000 [41]
+illegal_tval,illegal_tval_m_399020f3,出现差异,illegal_tval_m_399020f3 [41]
+illegal_tval,illegal_tval_m_7b0020f3,出现差异,illegal_tval_m_7b0020f3 [41]
+illegal_tval,illegal_tval_m_dead0001,出现差异,illegal_tval_m_dead0001 [41]
+illegal_tval,illegal_tval_m_ffffffff,出现差异,illegal_tval_m_ffffffff [41]
+illegal_tval,illegal_tval_s_00000000,无报错,illegal_tval_s_00000000 []
+illegal_tval,illegal_tval_s_00010000,出现差异,illegal_tval_s_00010000 [48]
+illegal_tval,illegal_tval_s_399020f3,无报错,illegal_tval_s_399020f3 []
+illegal_tval,illegal_tval_s_7b0020f3,无报错,illegal_tval_s_7b0020f3 []
+illegal_tval,illegal_tval_s_dead0001,出现差异,illegal_tval_s_dead0001 [48]
+illegal_tval,illegal_tval_s_ffffffff,无报错,illegal_tval_s_ffffffff []
+privileged,mret_loop,出现差异,"mret_loop (55, 0, '30200073', 0, 0, 0, 0) [25, 27, 33, 40, 49]"
+privileged,mret_s,出现差异,"mret_s (145, 20, '30200073', 0, 0, 20, 0) [24, 25, 27, 33, 40, 49]"
+privileged,mret_u,出现差异,"mret_u (82, 8, '30200073', 0, 0, 8, 0) [24, 25, 27, 33, 40, 49]"
+privileged,sfence_m,无报错,"sfence_m (28, 0, '12000073', 0, 0, 4, 4) []"
+privileged,sfence_s,无报错,"sfence_s (145, 20, '12000073', 0, 0, 24, 24) []"
+privileged,sfence_s_set,出现差异,"sfence_s_set (145, 20, '12000073', 0, 0, 24, 0) [24, 25, 27, 33, 40, 49]"
+privileged,sfence_u,出现差异,"sfence_u (82, 8, '12000073', 0, 0, 12, 0) [24, 25, 27, 33, 40, 49]"
+privileged,sret_loop,出现差异,"sret_loop (55, 0, '10200073', 0, 0, 0, 0) [25, 27, 33, 40, 49]"
+privileged,sret_s,无报错,"sret_s (145, 20, '10200073', 0, 0, 0, 0) []"
+privileged,sret_s_set,出现差异,"sret_s_set (145, 20, '10200073', 0, 0, 0, 0) [25, 27, 33, 40, 49]"
+privileged,sret_u,出现差异,"sret_u (82, 8, '10200073', 0, 0, 0, 0) [25, 27, 33, 40, 49]"
+privileged,wfi_m,无报错,"wfi_m (28, 0, '10500073', 0, 0, 4, 4) []"
+privileged,wfi_s,无报错,"wfi_s (145, 20, '10500073', 0, 0, 24, 24) []"
+privileged,wfi_s_set,出现差异,"wfi_s_set (145, 20, '10500073', 0, 0, 24, 0) [24, 25, 27, 33, 40, 49]"
+privileged,wfi_u,出现差异,"wfi_u (82, 8, '10500073', 0, 0, 12, 0) [24, 25, 27, 33, 40, 49]"
